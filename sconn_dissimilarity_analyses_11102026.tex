@@ -1,0 +1,3736 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Perceived Dissimilarity Analyses},
+  pdfauthor={Alicia Vallorani},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Perceived Dissimilarity Analyses}
+\author{Alicia Vallorani}
+\date{2025-06-16}
+
+\begin{document}
+\maketitle
+
+\section{Feelings of dissimilarity in autistic and non-autistic
+youth}\label{feelings-of-dissimilarity-in-autistic-and-non-autistic-youth}
+
+This script looks at how our dissimilarity scale relates to previous
+tools to assess dissimilarity (the pictures) and how these ways of
+assessing dissimilarity relate to loneliness and whole brain neural
+similarity.
+
+\subsection{Data}\label{data}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{new }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"/Users/aliciavallorani/Library/CloudStorage/Box{-}Box/F32/dissimilarity/data/SCONScoringPacket{-}PDLonelinessT1T3\_DATA\_2026{-}08{-}19\_1512.csv"}\NormalTok{)}
+
+\CommentTok{\# Data files}
+\NormalTok{ages }\OtherTok{\textless{}{-}}\NormalTok{ new }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{rename}\NormalTok{(}\AttributeTok{ageTime1 =}\NormalTok{ age\_t1\_beh1, }\AttributeTok{ageTime2 =}\NormalTok{ age\_t2, }\AttributeTok{ageTime3 =}\NormalTok{ age\_t3) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{grepl}\NormalTok{(}\StringTok{"\^{}SCN"}\NormalTok{, record\_id)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\NormalTok{record\_id }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\StringTok{"SCN\_243N"}\NormalTok{, }\StringTok{"SCN\_319N"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(redcap\_event\_name }\SpecialCharTok{==} \StringTok{"time\_1\_arm\_1"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(record\_id, ageTime1, ageTime2, ageTime3)}
+
+\NormalTok{demo }\OtherTok{\textless{}{-}}\NormalTok{ new }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{grepl}\NormalTok{(}\StringTok{"\^{}SCN"}\NormalTok{, record\_id)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\NormalTok{record\_id }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\StringTok{"SCN\_243N"}\NormalTok{, }\StringTok{"SCN\_319N"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(redcap\_event\_name }\SpecialCharTok{==} \StringTok{"time\_1\_arm\_1"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{rename}\NormalTok{(}\AttributeTok{gender =}\NormalTok{ child\_gender\_child\_entered,}
+         \AttributeTok{sex =}\NormalTok{ child\_sex\_lab\_entered, }\AttributeTok{race =}\NormalTok{ child\_race\_parent\_entered,}
+         \AttributeTok{ethnicity =}\NormalTok{ child\_eth\_parent\_entered, }\AttributeTok{income =}\NormalTok{ income\_parent\_entered)  }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{select}\NormalTok{(record\_id, group, gender, sex, race, ethnicity, overalliq, income) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{left\_join}\NormalTok{(ages)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Joining with `by = join_by(record_id)`
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{demo2 }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"/Users/aliciavallorani/Library/CloudStorage/Box{-}Box/F32/dissimilarity/data/sconn\_demo\_06162025.csv"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{grepl}\NormalTok{(}\StringTok{"\^{}SCN"}\NormalTok{, record\_id)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\NormalTok{record\_id }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\StringTok{"SCN\_243N"}\NormalTok{, }\StringTok{"SCN\_319N"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{otherDiagnosis =} \FunctionTok{coalesce}\NormalTok{(present\_adhd, present\_anxiety, present\_ocd,}
+\NormalTok{                                   present\_depression),}
+         \AttributeTok{otherDiagnosis =} \FunctionTok{ifelse}\NormalTok{(otherDiagnosis }\SpecialCharTok{==} \StringTok{"Yes"}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(record\_id, otherDiagnosis)}
+
+\NormalTok{demo }\OtherTok{\textless{}{-}} \FunctionTok{left\_join}\NormalTok{(demo, demo2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Joining with `by = join_by(record_id)`
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{diss }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/data/sconn\_dissimilarity\_data\_06162025.csv"}\NormalTok{, }
+                           \AttributeTok{fsep =} \StringTok{""}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{c}\NormalTok{(dissPicKids, dissPicFriend, dissPicGroup))}
+
+\NormalTok{loneliness }\OtherTok{\textless{}{-}}\NormalTok{ new }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{grepl}\NormalTok{(}\StringTok{"\^{}SCN"}\NormalTok{, record\_id)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\NormalTok{record\_id }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\StringTok{"SCN\_243N"}\NormalTok{, }\StringTok{"SCN\_319N"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(record\_id, redcap\_event\_name, loneliness\_total) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{pivot\_wider}\NormalTok{(}\AttributeTok{names\_from =}\NormalTok{ redcap\_event\_name, }\AttributeTok{values\_from =}\NormalTok{ loneliness\_total) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{rename}\NormalTok{(}\AttributeTok{lonelinessTime1 =}\NormalTok{ time\_1\_arm\_1, }
+         \AttributeTok{lonelinessTime2 =}\NormalTok{ time\_2\_arm\_1, }
+         \AttributeTok{lonelinessTime3 =}\NormalTok{ time\_3\_arm\_1)}
+
+\NormalTok{parcels }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"/Users/aliciavallorani/Library/CloudStorage/Box{-}Box/F32/dissimilarity/data/sconn\_parcels\_neuralsimilarity\_09032026.csv"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{id =} \FunctionTok{str\_replace}\NormalTok{(id, }\StringTok{"(?i)([a{-}z]+)([0{-}9]+)"}\NormalTok{, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{1\_}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{2"}\NormalTok{),}
+         \AttributeTok{id =} \FunctionTok{str\_trim}\NormalTok{(id)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{rename}\NormalTok{(}\AttributeTok{wholeBrainNeuralSimilarity =}\NormalTok{ meanwbcorr) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(id, wholeBrainNeuralSimilarity) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{unique}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{rename}\NormalTok{(}\AttributeTok{record\_id =}\NormalTok{ id)}
+
+\CommentTok{\# Wide data}
+\NormalTok{df\_wide }\OtherTok{\textless{}{-}} \FunctionTok{full\_join}\NormalTok{(demo, diss) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(overalliq) }\SpecialCharTok{|}\NormalTok{ overalliq }\SpecialCharTok{\textgreater{}=} \DecValTok{80}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{left\_join}\NormalTok{(loneliness) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{left\_join}\NormalTok{(parcels) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{otherDiagnosis =} \FunctionTok{ifelse}\NormalTok{(record\_id }\SpecialCharTok{==} \StringTok{"SCN\_331"}\NormalTok{, }\DecValTok{1}\NormalTok{, otherDiagnosis))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Joining with `by = join_by(record_id)`
+## Joining with `by = join_by(record_id)`
+## Joining with `by = join_by(record_id)`
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Data for lavaan}
+\NormalTok{df\_wide\_lavaan }\OtherTok{\textless{}{-}}\NormalTok{ df\_wide }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{group =} \FunctionTok{ifelse}\NormalTok{(group }\SpecialCharTok{==} \StringTok{"Non{-}ASD"}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{),}
+         \AttributeTok{sex =} \FunctionTok{ifelse}\NormalTok{(sex }\SpecialCharTok{==} \StringTok{"Female"}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{),}
+         \AttributeTok{dissKidsAverage =}\NormalTok{ dissKidsAverage}\SpecialCharTok{/}\DecValTok{10}\NormalTok{,}
+         \AttributeTok{dissKidsAverageC =} \FunctionTok{scale}\NormalTok{(dissKidsAverage, }\AttributeTok{center =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{scale =} \ConstantTok{FALSE}\NormalTok{),}
+         \AttributeTok{dissFriendAverage =}\NormalTok{ dissFriendAverage}\SpecialCharTok{/}\DecValTok{10}\NormalTok{,}
+         \AttributeTok{wholeBrainNeuralSimilarity =}\NormalTok{ wholeBrainNeuralSimilarity}\SpecialCharTok{*}\DecValTok{10}\NormalTok{,}
+         \AttributeTok{wholeBrainNeuralSimilarityC =} \FunctionTok{scale}\NormalTok{(wholeBrainNeuralSimilarity, }
+                                             \AttributeTok{center =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{scale =} \ConstantTok{FALSE}\NormalTok{),}
+         
+         \AttributeTok{g.dk =}\NormalTok{ group}\SpecialCharTok{*}\NormalTok{dissKidsAverage,}
+         \AttributeTok{g.df =}\NormalTok{ group}\SpecialCharTok{*}\NormalTok{dissFriendAverage,}
+         \AttributeTok{g.ns =}\NormalTok{ group}\SpecialCharTok{*}\NormalTok{wholeBrainNeuralSimilarity,}
+         \AttributeTok{dk.ns =}\NormalTok{ dissKidsAverageC}\SpecialCharTok{*}\NormalTok{wholeBrainNeuralSimilarityC,}
+         \AttributeTok{g.dk.ns =}\NormalTok{ group}\SpecialCharTok{*}\NormalTok{dissKidsAverageC}\SpecialCharTok{*}\NormalTok{wholeBrainNeuralSimilarityC)}
+
+\CommentTok{\# Long data}
+\NormalTok{df\_long }\OtherTok{\textless{}{-}}\NormalTok{ df\_wide }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(record\_id, group, overalliq, otherDiagnosis, sex, ageTime1, }
+\NormalTok{         dissKidsAverage, dissFriendAverage, wholeBrainNeuralSimilarity) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{pivot\_longer}\NormalTok{(}\DecValTok{7}\SpecialCharTok{:}\DecValTok{8}\NormalTok{, }\AttributeTok{names\_to =} \StringTok{"type"}\NormalTok{, }\AttributeTok{values\_to =} \StringTok{"dissimilarity"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Demographics}\label{demographics}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Group}
+\NormalTok{df\_wide }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(group) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}\FunctionTok{n}\NormalTok{())}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 2 x 2
+##   group   `n()`
+##   <chr>   <int>
+## 1 ASD        71
+## 2 Non-ASD   124
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Race}
+\NormalTok{df\_wide }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(group, race) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}\FunctionTok{n}\NormalTok{())}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has regrouped the output.
+## i Summaries were computed grouped by group and race.
+## i Output is grouped by group.
+## i Use `summarise(.groups = "drop_last")` to silence this message.
+## i Use `summarise(.by = c(group, race))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.
+\end{verbatim}
+
+\begin{verbatim}
+## # A tibble: 11 x 3
+## # Groups:   group [2]
+##    group   race                        `n()`
+##    <chr>   <chr>                       <int>
+##  1 ASD     ""                              3
+##  2 ASD     "Asian"                         3
+##  3 ASD     "Black or African American"     3
+##  4 ASD     "More than one race"           10
+##  5 ASD     "White"                        52
+##  6 Non-ASD ""                              2
+##  7 Non-ASD "Asian"                         5
+##  8 Non-ASD "Black or African American"    15
+##  9 Non-ASD "Does not wish to disclose"     3
+## 10 Non-ASD "More than one race"           26
+## 11 Non-ASD "White"                        73
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Ethnicity}
+\NormalTok{df\_wide }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(group, ethnicity) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}\FunctionTok{n}\NormalTok{())}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has regrouped the output.
+## i Summaries were computed grouped by group and ethnicity.
+## i Output is grouped by group.
+## i Use `summarise(.groups = "drop_last")` to silence this message.
+## i Use `summarise(.by = c(group, ethnicity))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.
+\end{verbatim}
+
+\begin{verbatim}
+## # A tibble: 7 x 3
+## # Groups:   group [2]
+##   group   ethnicity                   `n()`
+##   <chr>   <chr>                       <int>
+## 1 ASD     ""                              3
+## 2 ASD     "Hispanic or Latino"            5
+## 3 ASD     "Not Hispanic or Latino"       63
+## 4 Non-ASD ""                              2
+## 5 Non-ASD "Does not wish to disclose"     1
+## 6 Non-ASD "Hispanic or Latino"           15
+## 7 Non-ASD "Not Hispanic or Latino"      106
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Sex Assigned}
+\NormalTok{df\_wide }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(group, sex) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}\FunctionTok{n}\NormalTok{())}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has regrouped the output.
+## i Summaries were computed grouped by group and sex.
+## i Output is grouped by group.
+## i Use `summarise(.groups = "drop_last")` to silence this message.
+## i Use `summarise(.by = c(group, sex))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.
+\end{verbatim}
+
+\begin{verbatim}
+## # A tibble: 4 x 3
+## # Groups:   group [2]
+##   group   sex    `n()`
+##   <chr>   <chr>  <int>
+## 1 ASD     Female     8
+## 2 ASD     Male      63
+## 3 Non-ASD Female    63
+## 4 Non-ASD Male      61
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Gender Identity}
+\NormalTok{df\_wide }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(group, gender) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}\FunctionTok{n}\NormalTok{())}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has regrouped the output.
+## i Summaries were computed grouped by group and gender.
+## i Output is grouped by group.
+## i Use `summarise(.groups = "drop_last")` to silence this message.
+## i Use `summarise(.by = c(group, gender))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.
+\end{verbatim}
+
+\begin{verbatim}
+## # A tibble: 10 x 3
+## # Groups:   group [2]
+##    group   gender         `n()`
+##    <chr>   <chr>          <int>
+##  1 ASD     ""                 3
+##  2 ASD     "Female"           7
+##  3 ASD     "Gender Fluid"     2
+##  4 ASD     "Male"            58
+##  5 ASD     "Other"            1
+##  6 Non-ASD ""                 2
+##  7 Non-ASD "Female"          59
+##  8 Non-ASD "Gender Fluid"     2
+##  9 Non-ASD "Male"            60
+## 10 Non-ASD "Other"            1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Other Diagnosis}
+\NormalTok{df\_wide }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(group, otherDiagnosis) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}\FunctionTok{n}\NormalTok{())}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has regrouped the output.
+## i Summaries were computed grouped by group and otherDiagnosis.
+## i Output is grouped by group.
+## i Use `summarise(.groups = "drop_last")` to silence this message.
+## i Use `summarise(.by = c(group, otherDiagnosis))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.
+\end{verbatim}
+
+\begin{verbatim}
+## # A tibble: 4 x 3
+## # Groups:   group [2]
+##   group   otherDiagnosis `n()`
+##   <chr>            <dbl> <int>
+## 1 ASD                  0    17
+## 2 ASD                  1    54
+## 3 Non-ASD              0   112
+## 4 Non-ASD              1    12
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Have fmri data}
+\NormalTok{df\_wide }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{fmri =} \FunctionTok{ifelse}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(wholeBrainNeuralSimilarity), }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(group, fmri) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}\FunctionTok{n}\NormalTok{())}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has regrouped the output.
+## i Summaries were computed grouped by group and fmri.
+## i Output is grouped by group.
+## i Use `summarise(.groups = "drop_last")` to silence this message.
+## i Use `summarise(.by = c(group, fmri))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.
+\end{verbatim}
+
+\begin{verbatim}
+## # A tibble: 4 x 3
+## # Groups:   group [2]
+##   group    fmri `n()`
+##   <chr>   <dbl> <int>
+## 1 ASD         0    23
+## 2 ASD         1    48
+## 3 Non-ASD     0    22
+## 4 Non-ASD     1   102
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# IQ}
+\FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{t.test}\NormalTok{(overalliq}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  overalliq by group
+## t = -3.1396, df = 138.46, p-value = 0.002068
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##  -9.948965 -2.260031
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              108.8310              114.9355
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Age Visit 1}
+\FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{t.test}\NormalTok{(ageTime1}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  ageTime1 by group
+## t = 1.0736, df = 172.72, p-value = 0.2845
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##  -0.1456360  0.4930184
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              12.91830              12.74461
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Age Visit 2}
+\FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{t.test}\NormalTok{(ageTime2}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  ageTime2 by group
+## t = 1.3666, df = 57.751, p-value = 0.1771
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##  -0.1513378  0.8023897
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              13.64496              13.31943
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Age Visit 3}
+\FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{t.test}\NormalTok{(ageTime3}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  ageTime3 by group
+## t = 2.6866, df = 63.855, p-value = 0.00919
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##  0.1653574 1.1245735
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              14.15234              13.50738
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Framewise displacement}
+\DocumentationTok{\#\# Currently not updated 10/5/2026}
+\NormalTok{fd }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/data/sconn\_maxfd\_11122026.csv"}\NormalTok{, }
+                           \AttributeTok{fsep =} \StringTok{""}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(task }\SpecialCharTok{==} \StringTok{"NS"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{unite}\NormalTok{(task, task, run\_ID, }\AttributeTok{sep =} \StringTok{""}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(subIDX, task, mean\_FD) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{distinct}\NormalTok{(subIDX, task, }\AttributeTok{.keep\_all =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{pivot\_wider}\NormalTok{(}\AttributeTok{names\_from =}\NormalTok{ task, }\AttributeTok{values\_from =}\NormalTok{ mean\_FD) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{subIDX =} \FunctionTok{str\_remove}\NormalTok{(subIDX, }\StringTok{"\^{}sub{-}"}\NormalTok{),}
+         \AttributeTok{subIDX =} \FunctionTok{str\_replace}\NormalTok{(subIDX, }\StringTok{"SCN"}\NormalTok{, }\StringTok{"SCN\_"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{rename}\NormalTok{(}\AttributeTok{record\_id =}\NormalTok{ subIDX) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{rowwise}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{fd =} \FunctionTok{mean}\NormalTok{(}\FunctionTok{c}\NormalTok{(NS1, NS2, NS3), }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{tibble}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{full\_join}\NormalTok{(df\_wide) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(group, wholeBrainNeuralSimilarity, fd) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(wholeBrainNeuralSimilarity))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Joining with `by = join_by(record_id)`
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{with}\NormalTok{(fd, }\FunctionTok{t.test}\NormalTok{(fd}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  fd by group
+## t = 1.3619, df = 80.787, p-value = 0.177
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##  -0.009969274  0.053221511
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##             0.2576050             0.2359789
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Time between assessments}
+\DocumentationTok{\#\# Currently not updated 10/5/2026}
+\NormalTok{time }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/data/sconn\_dates\_12012026.csv"}\NormalTok{, }
+                           \AttributeTok{fsep =} \StringTok{""}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(redcap\_event\_name }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\StringTok{"time\_1\_arm\_1"}\NormalTok{,}\StringTok{"time\_2\_arm\_1"}\NormalTok{,}\StringTok{"time\_3\_arm\_1"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(record\_id, redcap\_event\_name, visit\_date) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{pivot\_wider}\NormalTok{(}\AttributeTok{names\_from =}\NormalTok{ redcap\_event\_name, }\AttributeTok{values\_from =}\NormalTok{ visit\_date) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{bw1w2 =} \FunctionTok{as.numeric}\NormalTok{(}\FunctionTok{difftime}\NormalTok{(}\FunctionTok{as.Date}\NormalTok{(time\_2\_arm\_1), }
+                                     \FunctionTok{as.Date}\NormalTok{(time\_1\_arm\_1), }\AttributeTok{units =} \StringTok{"weeks"}\NormalTok{)),}
+         \AttributeTok{bw2w3 =} \FunctionTok{as.numeric}\NormalTok{(}\FunctionTok{difftime}\NormalTok{(}\FunctionTok{as.Date}\NormalTok{(time\_3\_arm\_1), }
+                                     \FunctionTok{as.Date}\NormalTok{(time\_2\_arm\_1), }
+                                     \AttributeTok{units =} \StringTok{"weeks"}\NormalTok{)))}
+\NormalTok{time }\OtherTok{\textless{}{-}} \FunctionTok{left\_join}\NormalTok{(df\_wide, time)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Joining with `by = join_by(record_id)`
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# 1{-}2}
+\FunctionTok{with}\NormalTok{(time, }\FunctionTok{t.test}\NormalTok{(bw1w2}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  bw1w2 by group
+## t = 3.0756, df = 41.239, p-value = 0.003721
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##   2.480158 11.961513
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              32.86111              25.64028
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{psych}\SpecialCharTok{::}\FunctionTok{describe}\NormalTok{(time }\SpecialCharTok{|\textgreater{}} \FunctionTok{filter}\NormalTok{(group }\SpecialCharTok{==} \StringTok{"Non{-}ASD"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} \FunctionTok{select}\NormalTok{(bw1w2))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       vars  n  mean   sd median trimmed  mad   min   max range skew kurtosis
+## bw1w2    1 83 25.64 6.06  24.57   24.83 4.66 17.71 54.57 36.86 1.95     5.82
+##         se
+## bw1w2 0.67
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{psych}\SpecialCharTok{::}\FunctionTok{describe}\NormalTok{(time }\SpecialCharTok{|\textgreater{}} \FunctionTok{filter}\NormalTok{(group }\SpecialCharTok{==} \StringTok{"ASD"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} \FunctionTok{select}\NormalTok{(bw1w2))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       vars  n  mean    sd median trimmed  mad   min max range skew kurtosis
+## bw1w2    1 36 32.86 13.51  27.79      31 5.72 18.86  74 55.14 1.39     0.99
+##         se
+## bw1w2 2.25
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# 2{-}3}
+\FunctionTok{with}\NormalTok{(time, }\FunctionTok{t.test}\NormalTok{(bw2w3}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  bw2w3 by group
+## t = -0.61569, df = 85.371, p-value = 0.5397
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##  -2.618020  1.379925
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              18.28571              18.90476
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{psych}\SpecialCharTok{::}\FunctionTok{describe}\NormalTok{(time }\SpecialCharTok{|\textgreater{}} \FunctionTok{filter}\NormalTok{(group }\SpecialCharTok{==} \StringTok{"Non{-}ASD"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} \FunctionTok{select}\NormalTok{(bw2w3))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       vars  n mean   sd median trimmed  mad   min   max range skew kurtosis
+## bw2w3    1 66 18.9 6.22  18.14   18.39 3.28 10.14 60.14    50 4.31    26.59
+##         se
+## bw2w3 0.77
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{psych}\SpecialCharTok{::}\FunctionTok{describe}\NormalTok{(time }\SpecialCharTok{|\textgreater{}} \FunctionTok{filter}\NormalTok{(group }\SpecialCharTok{==} \StringTok{"ASD"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} \FunctionTok{select}\NormalTok{(bw2w3))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       vars  n  mean   sd median trimmed  mad   min   max range skew kurtosis
+## bw2w3    1 28 18.29 3.45   17.5   18.14 2.12 11.57 27.86 16.29 0.71     0.38
+##         se
+## bw2w3 0.65
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# names listed in friend qst}
+\NormalTok{friend }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/data/sconn\_names\_07282025.csv"}\NormalTok{, }
+                           \AttributeTok{fsep =} \StringTok{""}\NormalTok{))}
+
+\NormalTok{friend }\OtherTok{\textless{}{-}} \FunctionTok{left\_join}\NormalTok{(df\_wide, friend) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(record\_id, group, dissFriendAverage, friend\_name)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Joining with `by = join_by(record_id)`
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{friend }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(group, friend\_name) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarise}\NormalTok{(}\FunctionTok{n}\NormalTok{())}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has regrouped the output.
+## i Summaries were computed grouped by group and friend_name.
+## i Output is grouped by group.
+## i Use `summarise(.groups = "drop_last")` to silence this message.
+## i Use `summarise(.by = c(group, friend_name))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.
+\end{verbatim}
+
+\begin{verbatim}
+## # A tibble: 10 x 3
+## # Groups:   group [2]
+##    group   friend_name `n()`
+##    <chr>   <chr>       <int>
+##  1 ASD     ""              2
+##  2 ASD     "bff"           1
+##  3 ASD     "initials"      2
+##  4 ASD     "mom"           1
+##  5 ASD     "name"         64
+##  6 ASD      <NA>           1
+##  7 Non-ASD ""              2
+##  8 Non-ASD "initials"      2
+##  9 Non-ASD "name"        117
+## 10 Non-ASD  <NA>           3
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{time2 }\OtherTok{\textless{}{-}}\NormalTok{ time }\SpecialCharTok{|\textgreater{}} \FunctionTok{select}\NormalTok{(record\_id, }\DecValTok{20}\SpecialCharTok{:}\DecValTok{24}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Descriptives and
+correlations}\label{descriptives-and-correlations}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Describe}
+\DocumentationTok{\#\# All}
+\NormalTok{psych}\SpecialCharTok{::}\FunctionTok{describe}\NormalTok{(df\_wide }\SpecialCharTok{|\textgreater{}} \FunctionTok{select}\NormalTok{(overalliq, ageTime1, ageTime2, ageTime3, }
+\NormalTok{                                  dissTotalAverage, dissKidsAverage, }
+\NormalTok{                                  dissFriendAverage, wholeBrainNeuralSimilarity, }
+\NormalTok{                                  lonelinessTime1, lonelinessTime2,}
+\NormalTok{                                  lonelinessTime3))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                            vars   n   mean    sd median trimmed   mad   min
+## overalliq                     1 195 112.71 13.14 113.00  113.07 13.34 80.00
+## ageTime1                      2 195  12.81  1.15  12.68   12.77  1.45 11.01
+## ageTime2                      3 106  13.41  1.19  13.37   13.39  1.55 11.42
+## ageTime3                      4  93  13.70  1.19  13.69   13.69  1.55 11.78
+## dissTotalAverage              5 186  45.27 10.47  45.12   45.58  9.32 11.85
+## dissKidsAverage               6 186  51.01 12.61  51.19   50.91 11.86  9.38
+## dissFriendAverage             7 186  39.52 12.37  40.85   39.80 11.46  5.92
+## wholeBrainNeuralSimilarity    8 150   0.08  0.02   0.08    0.08  0.02  0.03
+## lonelinessTime1               9 191  41.87 13.36  39.00   40.39 10.38 20.00
+## lonelinessTime2              10 101  43.40 12.54  41.00   42.57  8.90 20.00
+## lonelinessTime3              11  81  41.79 12.11  40.00   41.20 10.38 20.00
+##                               max range  skew kurtosis   se
+## overalliq                  142.00 62.00 -0.19    -0.55 0.94
+## ageTime1                    15.00  3.98  0.23    -1.09 0.08
+## ageTime2                    15.58  4.16  0.07    -1.13 0.12
+## ageTime3                    15.84  4.07  0.03    -1.15 0.12
+## dissTotalAverage            81.77 69.92 -0.25     1.19 0.77
+## dissKidsAverage             99.08 89.69  0.12     1.56 0.92
+## dissFriendAverage           82.15 76.23 -0.11     0.18 0.91
+## wholeBrainNeuralSimilarity   0.11  0.08 -0.45    -0.10 0.00
+## lonelinessTime1             88.00 68.00  1.10     1.18 0.97
+## lonelinessTime2             85.00 65.00  0.74     0.51 1.25
+## lonelinessTime3             72.50 52.50  0.42    -0.33 1.35
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# ASD}
+\NormalTok{psych}\SpecialCharTok{::}\FunctionTok{describe}\NormalTok{(df\_wide }\SpecialCharTok{|\textgreater{}} 
+                  \FunctionTok{filter}\NormalTok{(group }\SpecialCharTok{==} \StringTok{"ASD"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}  
+                  \FunctionTok{select}\NormalTok{(overalliq, ageTime1, ageTime2, ageTime3, }
+\NormalTok{                         dissTotalAverage, dissKidsAverage, }
+\NormalTok{                         dissFriendAverage, wholeBrainNeuralSimilarity, }
+\NormalTok{                         lonelinessTime1, lonelinessTime2,}
+\NormalTok{                         lonelinessTime3))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                            vars  n   mean    sd median trimmed   mad   min
+## overalliq                     1 71 108.83 13.35 109.00  109.11 14.83 80.00
+## ageTime1                      2 71  12.92  0.99  12.76   12.88  1.14 11.37
+## ageTime2                      3 28  13.64  1.02  13.41   13.62  1.01 12.01
+## ageTime3                      4 28  14.15  0.98  13.81   14.15  1.26 12.40
+## dissTotalAverage              5 68  50.94 10.03  50.79   51.03  8.58 22.58
+## dissKidsAverage               6 68  58.60 12.11  57.58   57.83 10.04 27.00
+## dissFriendAverage             7 68  43.30 13.60  44.85   43.69 11.86 11.54
+## wholeBrainNeuralSimilarity    8 48   0.07  0.02   0.07    0.07  0.02  0.04
+## lonelinessTime1               9 69  48.98 15.99  47.00   48.37 14.83 20.00
+## lonelinessTime2              10 28  50.07 13.75  52.00   50.63 16.31 20.00
+## lonelinessTime3              11 23  48.93 13.65  47.00   49.49 14.83 20.00
+##                               max range  skew kurtosis   se
+## overalliq                  135.00 55.00 -0.13    -0.67 1.58
+## ageTime1                    14.92  3.55  0.26    -1.05 0.12
+## ageTime2                    15.58  3.57  0.30    -0.91 0.19
+## ageTime3                    15.84  3.44  0.17    -1.08 0.19
+## dissTotalAverage            81.77 59.19 -0.01     0.95 1.22
+## dissKidsAverage             99.08 72.08  0.64     1.16 1.47
+## dissFriendAverage           82.15 70.62 -0.20     0.25 1.65
+## wholeBrainNeuralSimilarity   0.11  0.08  0.09    -0.62 0.00
+## lonelinessTime1             88.00 68.00  0.44    -0.38 1.93
+## lonelinessTime2             70.00 50.00 -0.36    -1.01 2.60
+## lonelinessTime3             72.00 52.00 -0.37    -0.73 2.85
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# Non{-}ASD}
+\NormalTok{psych}\SpecialCharTok{::}\FunctionTok{describe}\NormalTok{(df\_wide }\SpecialCharTok{|\textgreater{}} 
+                  \FunctionTok{filter}\NormalTok{(group }\SpecialCharTok{==} \StringTok{"Non{-}ASD"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}  
+                  \FunctionTok{select}\NormalTok{(overalliq, ageTime1, ageTime2, ageTime3, }
+\NormalTok{                         dissTotalAverage, dissKidsAverage, }
+\NormalTok{                         dissFriendAverage, wholeBrainNeuralSimilarity, }
+\NormalTok{                         lonelinessTime1, lonelinessTime2,}
+\NormalTok{                         lonelinessTime3))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                            vars   n   mean    sd median trimmed   mad   min
+## overalliq                     1 124 114.94 12.54 115.00  115.30 14.83 81.00
+## ageTime1                      2 124  12.74  1.24  12.62   12.69  1.62 11.01
+## ageTime2                      3  78  13.32  1.24  13.27   13.30  1.47 11.42
+## ageTime3                      4  65  13.51  1.23  13.61   13.46  1.64 11.78
+## dissTotalAverage              5 118  42.01  9.29  42.43   42.71  7.63 11.85
+## dissKidsAverage               6 118  46.64 10.70  47.58   47.24 10.95  9.38
+## dissFriendAverage             7 118  37.34 11.09  38.12   37.65 11.15  5.92
+## wholeBrainNeuralSimilarity    8 102   0.08  0.02   0.08    0.08  0.02  0.03
+## lonelinessTime1               9 122  37.84  9.56  36.00   37.06  7.41 21.00
+## lonelinessTime2              10  73  40.85 11.12  40.00   39.93  7.41 20.00
+## lonelinessTime3              11  58  38.96 10.26  40.00   38.37 10.38 22.11
+##                               max range  skew kurtosis   se
+## overalliq                  142.00 61.00 -0.18    -0.62 1.13
+## ageTime1                    15.00  3.98  0.27    -1.19 0.11
+## ageTime2                    15.45  4.03  0.10    -1.29 0.14
+## ageTime3                    15.69  3.91  0.17    -1.31 0.15
+## dissTotalAverage            59.73 47.88 -0.82     1.11 0.86
+## dissKidsAverage             67.08 57.69 -0.70     0.88 0.99
+## dissFriendAverage           64.00 58.08 -0.33    -0.29 1.02
+## wholeBrainNeuralSimilarity   0.11  0.08 -0.72     0.44 0.00
+## lonelinessTime1             76.00 55.00  1.13     2.30 0.87
+## lonelinessTime2             85.00 65.00  1.32     3.34 1.30
+## lonelinessTime3             72.50 50.39  0.61     0.57 1.35
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Correlate }
+\FunctionTok{rcorr}\NormalTok{(}\FunctionTok{as.matrix}\NormalTok{(df\_wide }\SpecialCharTok{|\textgreater{}} \FunctionTok{select}\NormalTok{(dissTotalAverage, }
+\NormalTok{                                  dissKidsAverage, dissFriendAverage, }
+\NormalTok{                                  wholeBrainNeuralSimilarity, lonelinessTime1, }
+\NormalTok{                                  lonelinessTime2, lonelinessTime3), }
+                \AttributeTok{type =} \StringTok{"pearson"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                            dissTotalAverage dissKidsAverage dissFriendAverage
+## dissTotalAverage                       1.00            0.84              0.83
+## dissKidsAverage                        0.84            1.00              0.40
+## dissFriendAverage                      0.83            0.40              1.00
+## wholeBrainNeuralSimilarity            -0.18           -0.20             -0.12
+## lonelinessTime1                        0.50            0.53              0.30
+## lonelinessTime2                        0.38            0.43              0.21
+## lonelinessTime3                        0.44            0.55              0.18
+##                            wholeBrainNeuralSimilarity lonelinessTime1
+## dissTotalAverage                                -0.18            0.50
+## dissKidsAverage                                 -0.20            0.53
+## dissFriendAverage                               -0.12            0.30
+## wholeBrainNeuralSimilarity                       1.00           -0.04
+## lonelinessTime1                                 -0.04            1.00
+## lonelinessTime2                                 -0.15            0.64
+## lonelinessTime3                                 -0.22            0.59
+##                            lonelinessTime2 lonelinessTime3
+## dissTotalAverage                      0.38            0.44
+## dissKidsAverage                       0.43            0.55
+## dissFriendAverage                     0.21            0.18
+## wholeBrainNeuralSimilarity           -0.15           -0.22
+## lonelinessTime1                       0.64            0.59
+## lonelinessTime2                       1.00            0.76
+## lonelinessTime3                       0.76            1.00
+## 
+## n
+##                            dissTotalAverage dissKidsAverage dissFriendAverage
+## dissTotalAverage                        186             186               186
+## dissKidsAverage                         186             186               186
+## dissFriendAverage                       186             186               186
+## wholeBrainNeuralSimilarity              147             147               147
+## lonelinessTime1                         184             184               184
+## lonelinessTime2                          98              98                98
+## lonelinessTime3                          80              80                80
+##                            wholeBrainNeuralSimilarity lonelinessTime1
+## dissTotalAverage                                  147             184
+## dissKidsAverage                                   147             184
+## dissFriendAverage                                 147             184
+## wholeBrainNeuralSimilarity                        150             150
+## lonelinessTime1                                   150             191
+## lonelinessTime2                                    90             101
+## lonelinessTime3                                    73              81
+##                            lonelinessTime2 lonelinessTime3
+## dissTotalAverage                        98              80
+## dissKidsAverage                         98              80
+## dissFriendAverage                       98              80
+## wholeBrainNeuralSimilarity              90              73
+## lonelinessTime1                        101              81
+## lonelinessTime2                        101              67
+## lonelinessTime3                         67              81
+## 
+## P
+##                            dissTotalAverage dissKidsAverage dissFriendAverage
+## dissTotalAverage                            0.0000          0.0000           
+## dissKidsAverage            0.0000                           0.0000           
+## dissFriendAverage          0.0000           0.0000                           
+## wholeBrainNeuralSimilarity 0.0255           0.0179          0.1596           
+## lonelinessTime1            0.0000           0.0000          0.0000           
+## lonelinessTime2            0.0001           0.0000          0.0345           
+## lonelinessTime3            0.0000           0.0000          0.1059           
+##                            wholeBrainNeuralSimilarity lonelinessTime1
+## dissTotalAverage           0.0255                     0.0000         
+## dissKidsAverage            0.0179                     0.0000         
+## dissFriendAverage          0.1596                     0.0000         
+## wholeBrainNeuralSimilarity                            0.5999         
+## lonelinessTime1            0.5999                                    
+## lonelinessTime2            0.1462                     0.0000         
+## lonelinessTime3            0.0566                     0.0000         
+##                            lonelinessTime2 lonelinessTime3
+## dissTotalAverage           0.0001          0.0000         
+## dissKidsAverage            0.0000          0.0000         
+## dissFriendAverage          0.0345          0.1059         
+## wholeBrainNeuralSimilarity 0.1462          0.0566         
+## lonelinessTime1            0.0000          0.0000         
+## lonelinessTime2                            0.0000         
+## lonelinessTime3            0.0000
+\end{verbatim}
+
+\subsubsection{Group differences stats}\label{group-differences-stats}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{t.test}\NormalTok{(dissTotalAverage}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  dissTotalAverage by group
+## t = 6.0125, df = 131.28, p-value = 1.697e-08
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##   5.997148 11.878418
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              50.94313              42.00535
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{t.test}\NormalTok{(dissKidsAverage}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  dissKidsAverage by group
+## t = 6.7612, df = 126.22, p-value = 4.548e-10
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##   8.459835 15.461360
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              58.59797              46.63737
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{t.test}\NormalTok{(dissFriendAverage}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  dissFriendAverage by group
+## t = 3.0702, df = 118.24, p-value = 0.002654
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##  2.114763 9.798618
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              43.30053              37.34384
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{t.test}\NormalTok{(wholeBrainNeuralSimilarity}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  wholeBrainNeuralSimilarity by group
+## t = -2.1719, df = 94.41, p-value = 0.03237
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##  -0.0122525036 -0.0005496214
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##            0.07391886            0.08031992
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cohens\_d}\NormalTok{(wholeBrainNeuralSimilarity }\SpecialCharTok{\textasciitilde{}}\NormalTok{ group, }\AttributeTok{data =}\NormalTok{ df\_wide)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: Missing values detected. NAs dropped.
+\end{verbatim}
+
+\begin{verbatim}
+## Cohen's d |         95% CI
+## --------------------------
+## -0.38     | [-0.72, -0.03]
+## 
+## - Estimated using pooled SD.
+\end{verbatim}
+
+\subsubsection{From previous work we know that loneliness is greater for
+autistic
+youth}\label{from-previous-work-we-know-that-loneliness-is-greater-for-autistic-youth}
+
+replicating here
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{t.test}\NormalTok{(lonelinessTime1}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  lonelinessTime1 by group
+## t = 5.278, df = 96.081, p-value = 8.087e-07
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##   6.952175 15.333440
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              48.98273              37.83992
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{t.test}\NormalTok{(lonelinessTime2}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  lonelinessTime2 by group
+## t = 3.1747, df = 41.256, p-value = 0.002835
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##   3.358642 15.096554
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              50.07331              40.84571
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{t.test}\NormalTok{(lonelinessTime3}\SpecialCharTok{\textasciitilde{}}\NormalTok{group))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  lonelinessTime3 by group
+## t = 3.1655, df = 32.326, p-value = 0.003366
+## alternative hypothesis: true difference in means between group ASD and group Non-ASD is not equal to 0
+## 95 percent confidence interval:
+##   3.556147 16.378988
+## sample estimates:
+##     mean in group ASD mean in group Non-ASD 
+##              48.92677              38.95921
+\end{verbatim}
+
+\subsubsection{Visualize between group differences in metrics of
+interest}\label{visualize-between-group-differences-in-metrics-of-interest}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dta }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df\_wide, }\FunctionTok{aes}\NormalTok{(group, dissTotalAverage, }\AttributeTok{fill =}\NormalTok{ group, }\AttributeTok{color =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.shape =} \ConstantTok{NA}\NormalTok{, }
+               \AttributeTok{alpha =}\NormalTok{ .}\DecValTok{6}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_jitter}\NormalTok{(}\AttributeTok{width =}\NormalTok{ .}\DecValTok{15}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_signif}\NormalTok{(}\AttributeTok{comparisons =} \FunctionTok{list}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"ASD"}\NormalTok{, }\StringTok{"Non{-}ASD"}\NormalTok{)),}
+              \AttributeTok{map\_signif\_level =} \ConstantTok{TRUE}\NormalTok{,}
+              \AttributeTok{textsize =} \DecValTok{6}\NormalTok{,}
+              \AttributeTok{y\_position =} \DecValTok{85}\NormalTok{,}
+              \AttributeTok{tip\_length =} \FloatTok{0.01}\NormalTok{,}
+              \AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                     \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{100}\NormalTok{)) }\SpecialCharTok{+} 
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =} \StringTok{"Perceived Dissimilarity Total"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"Group"}\NormalTok{, }\AttributeTok{color =} \StringTok{"Group"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{axis.text.x =} \FunctionTok{element\_blank}\NormalTok{(),     }
+        \AttributeTok{axis.ticks.x =} \FunctionTok{element\_blank}\NormalTok{())}
+
+\NormalTok{dka }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df\_wide, }\FunctionTok{aes}\NormalTok{(group, dissKidsAverage, }\AttributeTok{fill =}\NormalTok{ group, }\AttributeTok{color =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.shape =} \ConstantTok{NA}\NormalTok{, }
+               \AttributeTok{alpha =}\NormalTok{ .}\DecValTok{6}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_jitter}\NormalTok{(}\AttributeTok{width =}\NormalTok{ .}\DecValTok{15}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_signif}\NormalTok{(}\AttributeTok{comparisons =} \FunctionTok{list}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"ASD"}\NormalTok{, }\StringTok{"Non{-}ASD"}\NormalTok{)),}
+              \AttributeTok{map\_signif\_level =} \ConstantTok{TRUE}\NormalTok{,}
+              \AttributeTok{textsize =} \DecValTok{6}\NormalTok{,}
+              \AttributeTok{y\_position =} \DecValTok{85}\NormalTok{,}
+              \AttributeTok{tip\_length =} \FloatTok{0.01}\NormalTok{,}
+              \AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                     \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{100}\NormalTok{)) }\SpecialCharTok{+} 
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =} \StringTok{"Perceived Dissimilarity to Kids"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"Group"}\NormalTok{, }\AttributeTok{color =} \StringTok{"Group"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{axis.text.x =} \FunctionTok{element\_blank}\NormalTok{(),     }
+        \AttributeTok{axis.ticks.x =} \FunctionTok{element\_blank}\NormalTok{())}
+
+\NormalTok{dfa }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df\_wide, }\FunctionTok{aes}\NormalTok{(group, dissFriendAverage, }\AttributeTok{fill =}\NormalTok{ group, }\AttributeTok{color =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.shape =} \ConstantTok{NA}\NormalTok{, }
+               \AttributeTok{alpha =}\NormalTok{ .}\DecValTok{6}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_jitter}\NormalTok{(}\AttributeTok{width =}\NormalTok{ .}\DecValTok{15}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_signif}\NormalTok{(}\AttributeTok{comparisons =} \FunctionTok{list}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"ASD"}\NormalTok{, }\StringTok{"Non{-}ASD"}\NormalTok{)),}
+              \AttributeTok{map\_signif\_level =} \ConstantTok{TRUE}\NormalTok{,}
+              \AttributeTok{textsize =} \DecValTok{6}\NormalTok{,}
+              \AttributeTok{y\_position =} \DecValTok{85}\NormalTok{,}
+              \AttributeTok{tip\_length =} \FloatTok{0.01}\NormalTok{,}
+              \AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                     \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{100}\NormalTok{)) }\SpecialCharTok{+} 
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =} \StringTok{"Perceived Dissimilarity to Friend"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"Group"}\NormalTok{, }\AttributeTok{color =} \StringTok{"Group"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{axis.text.x =} \FunctionTok{element\_blank}\NormalTok{(),     }
+        \AttributeTok{axis.ticks.x =} \FunctionTok{element\_blank}\NormalTok{())}
+
+\NormalTok{lt1 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df\_wide, }\FunctionTok{aes}\NormalTok{(group, lonelinessTime1, }\AttributeTok{fill =}\NormalTok{ group, }\AttributeTok{color =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.shape =} \ConstantTok{NA}\NormalTok{, }
+               \AttributeTok{alpha =}\NormalTok{ .}\DecValTok{6}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_jitter}\NormalTok{(}\AttributeTok{width =}\NormalTok{ .}\DecValTok{15}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_signif}\NormalTok{(}\AttributeTok{comparisons =} \FunctionTok{list}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"ASD"}\NormalTok{, }\StringTok{"Non{-}ASD"}\NormalTok{)),}
+              \AttributeTok{map\_signif\_level =} \ConstantTok{TRUE}\NormalTok{,}
+              \AttributeTok{textsize =} \DecValTok{6}\NormalTok{,}
+              \AttributeTok{y\_position =} \DecValTok{87}\NormalTok{,}
+              \AttributeTok{tip\_length =} \FloatTok{0.01}\NormalTok{,}
+              \AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                     \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{c}\NormalTok{(}\DecValTok{20}\NormalTok{, }\DecValTok{100}\NormalTok{), }\AttributeTok{breaks =} \FunctionTok{seq}\NormalTok{(}\DecValTok{20}\NormalTok{, }\DecValTok{100}\NormalTok{, }\DecValTok{20}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =} \StringTok{"Loneliness Assessment 1"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"Group"}\NormalTok{, }\AttributeTok{color =} \StringTok{"Group"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{axis.text.x =} \FunctionTok{element\_blank}\NormalTok{(),     }
+        \AttributeTok{axis.ticks.x =} \FunctionTok{element\_blank}\NormalTok{())}
+
+\NormalTok{lt2 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df\_wide, }\FunctionTok{aes}\NormalTok{(group, lonelinessTime2, }\AttributeTok{fill =}\NormalTok{ group, }\AttributeTok{color =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.shape =} \ConstantTok{NA}\NormalTok{, }
+               \AttributeTok{alpha =}\NormalTok{ .}\DecValTok{6}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_jitter}\NormalTok{(}\AttributeTok{width =}\NormalTok{ .}\DecValTok{15}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_signif}\NormalTok{(}\AttributeTok{comparisons =} \FunctionTok{list}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"ASD"}\NormalTok{, }\StringTok{"Non{-}ASD"}\NormalTok{)),}
+              \AttributeTok{map\_signif\_level =} \ConstantTok{TRUE}\NormalTok{,}
+              \AttributeTok{textsize =} \DecValTok{6}\NormalTok{,}
+              \AttributeTok{y\_position =} \DecValTok{87}\NormalTok{,}
+              \AttributeTok{tip\_length =} \FloatTok{0.01}\NormalTok{,}
+              \AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                     \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{c}\NormalTok{(}\DecValTok{20}\NormalTok{, }\DecValTok{100}\NormalTok{), }\AttributeTok{breaks =} \FunctionTok{seq}\NormalTok{(}\DecValTok{20}\NormalTok{, }\DecValTok{100}\NormalTok{, }\DecValTok{20}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =} \StringTok{"Loneliness Assessment 2"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"Group"}\NormalTok{, }\AttributeTok{color =} \StringTok{"Group"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{axis.text.x =} \FunctionTok{element\_blank}\NormalTok{(),     }
+        \AttributeTok{axis.ticks.x =} \FunctionTok{element\_blank}\NormalTok{())}
+
+\NormalTok{lt3 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df\_wide, }\FunctionTok{aes}\NormalTok{(group, lonelinessTime3, }\AttributeTok{fill =}\NormalTok{ group, }\AttributeTok{color =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.shape =} \ConstantTok{NA}\NormalTok{, }
+               \AttributeTok{alpha =}\NormalTok{ .}\DecValTok{6}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_jitter}\NormalTok{(}\AttributeTok{width =}\NormalTok{ .}\DecValTok{15}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_signif}\NormalTok{(}\AttributeTok{comparisons =} \FunctionTok{list}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"ASD"}\NormalTok{, }\StringTok{"Non{-}ASD"}\NormalTok{)),}
+              \AttributeTok{map\_signif\_level =} \ConstantTok{TRUE}\NormalTok{,}
+              \AttributeTok{textsize =} \DecValTok{6}\NormalTok{,}
+              \AttributeTok{y\_position =} \DecValTok{87}\NormalTok{,}
+              \AttributeTok{tip\_length =} \FloatTok{0.01}\NormalTok{,}
+              \AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                     \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{c}\NormalTok{(}\DecValTok{20}\NormalTok{, }\DecValTok{100}\NormalTok{), }\AttributeTok{breaks =} \FunctionTok{seq}\NormalTok{(}\DecValTok{20}\NormalTok{, }\DecValTok{100}\NormalTok{, }\DecValTok{20}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =} \StringTok{"Loneliness Assessment 3"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"Group"}\NormalTok{, }\AttributeTok{color =} \StringTok{"Group"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{axis.text.x =} \FunctionTok{element\_blank}\NormalTok{(),     }
+        \AttributeTok{axis.ticks.x =} \FunctionTok{element\_blank}\NormalTok{())}
+
+
+\NormalTok{wns }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df\_wide, }\FunctionTok{aes}\NormalTok{(group, wholeBrainNeuralSimilarity, }
+                    \AttributeTok{fill =}\NormalTok{ group, }\AttributeTok{color =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{outlier.shape =} \ConstantTok{NA}\NormalTok{, }
+               \AttributeTok{alpha =}\NormalTok{ .}\DecValTok{6}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_jitter}\NormalTok{(}\AttributeTok{width =}\NormalTok{ .}\DecValTok{15}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_signif}\NormalTok{(}\AttributeTok{xmin =} \FloatTok{1.1}\NormalTok{,}
+              \AttributeTok{xmax =} \FloatTok{1.9}\NormalTok{,}
+              \AttributeTok{y\_position =} \FloatTok{0.115}\NormalTok{,}
+              \AttributeTok{annotations =} \StringTok{"*"}\NormalTok{, }
+              \AttributeTok{tip\_length =} \FloatTok{0.01}\NormalTok{,}
+              \AttributeTok{textsize =} \DecValTok{6}\NormalTok{,}
+              \AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                     \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.02}\NormalTok{, }\FloatTok{0.12}\NormalTok{), }\AttributeTok{breaks =} \FunctionTok{seq}\NormalTok{(}\FloatTok{0.02}\NormalTok{, }\FloatTok{0.12}\NormalTok{, .}\DecValTok{02}\NormalTok{)) }\SpecialCharTok{+} 
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =} \StringTok{"Whole{-}Brain Neural Similarity"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"Group"}\NormalTok{, }\AttributeTok{color =} \StringTok{"Group"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{axis.text.x =} \FunctionTok{element\_blank}\NormalTok{(),     }
+        \AttributeTok{axis.ticks.x =} \FunctionTok{element\_blank}\NormalTok{())}
+
+\NormalTok{group\_differences }\OtherTok{\textless{}{-}}\NormalTok{ ((lt1 }\SpecialCharTok{|}\NormalTok{ lt2 }\SpecialCharTok{|}\NormalTok{ lt3) }\SpecialCharTok{/}
+\NormalTok{                      (dta }\SpecialCharTok{|}\NormalTok{ dka }\SpecialCharTok{|}\NormalTok{ dfa) }\SpecialCharTok{/}
+\NormalTok{                      (wns }\SpecialCharTok{|} \FunctionTok{plot\_spacer}\NormalTok{() }\SpecialCharTok{|} \FunctionTok{plot\_spacer}\NormalTok{())) }\SpecialCharTok{+}
+  \FunctionTok{plot\_layout}\NormalTok{(}\AttributeTok{guides =} \StringTok{"collect"}\NormalTok{) }\SpecialCharTok{\&}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{legend.position =} \StringTok{"top"}\NormalTok{,}
+        \AttributeTok{legend.justification =} \StringTok{"left"}\NormalTok{,}
+        \AttributeTok{legend.box.just =} \StringTok{"left"}\NormalTok{)}
+
+\NormalTok{group\_differences}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: Removed 4 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 4 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 6 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 94 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 94 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 96 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 114 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 114 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 114 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 45 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 45 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 45 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-6-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggsave}\NormalTok{(}\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/output/figures/boxplots.png"}\NormalTok{, }\AttributeTok{fsep =} \StringTok{""}\NormalTok{),}
+\NormalTok{       group\_differences, }\AttributeTok{height =} \DecValTok{14}\NormalTok{, }\AttributeTok{width =} \DecValTok{15}\NormalTok{, }\AttributeTok{dpi =} \DecValTok{300}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: Removed 4 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 4 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 5 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 94 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 94 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 94 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 114 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 114 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 114 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 45 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 45 rows containing non-finite outside the scale range
+## (`stat_signif()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 45 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\subsection{Is there a difference in dissimilarity ratings between
+groups?}\label{is-there-a-difference-in-dissimilarity-ratings-between-groups}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mlm\_dis\_group }\OtherTok{\textless{}{-}} \FunctionTok{with}\NormalTok{(df\_long, }\FunctionTok{lmer}\NormalTok{(dissimilarity}\SpecialCharTok{\textasciitilde{}}\NormalTok{type}\SpecialCharTok{*}\NormalTok{group }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{|}\NormalTok{record\_id)))}
+\FunctionTok{summary}\NormalTok{(mlm\_dis\_group)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+## lmerModLmerTest]
+## Formula: dissimilarity ~ type * group + (1 | record_id)
+## 
+## REML criterion at convergence: 2847.1
+## 
+## Scaled residuals: 
+##     Min      1Q  Median      3Q     Max 
+## -2.9888 -0.5825  0.0389  0.5278  3.8386 
+## 
+## Random effects:
+##  Groups    Name        Variance Std.Dev.
+##  record_id (Intercept) 46.58    6.825   
+##  Residual              89.39    9.454   
+## Number of obs: 372, groups:  record_id, 186
+## 
+## Fixed effects:
+##                                  Estimate Std. Error      df t value Pr(>|t|)
+## (Intercept)                        43.301      1.414 329.347  30.622  < 2e-16
+## typedissKidsAverage                15.297      1.621 184.000   9.435  < 2e-16
+## groupNon-ASD                       -5.957      1.775 329.347  -3.355 0.000885
+## typedissKidsAverage:groupNon-ASD   -6.004      2.036 184.000  -2.949 0.003598
+##                                     
+## (Intercept)                      ***
+## typedissKidsAverage              ***
+## groupNon-ASD                     ***
+## typedissKidsAverage:groupNon-ASD ** 
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Correlation of Fixed Effects:
+##             (Intr) typdKA gN-ASD
+## typdssKdsAv -0.573              
+## groupNn-ASD -0.796  0.457       
+## typKA:N-ASD  0.457 -0.796 -0.573
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{tab\_model}\NormalTok{(mlm\_dis\_group, }\AttributeTok{digits =} \DecValTok{3}\NormalTok{, }\AttributeTok{show.se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{show.stat =} \ConstantTok{TRUE}\NormalTok{, }
+          \AttributeTok{show.ci =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+~
+
+Dependent variable
+
+Predictors
+
+Estimates
+
+std. Error
+
+Statistic
+
+p
+
+(Intercept)
+
+43.301
+
+1.414
+
+30.622
+
+\textless0.001
+
+type {[}dissKidsAverage{]}
+
+15.297
+
+1.621
+
+9.435
+
+\textless0.001
+
+group {[}Non-ASD{]}
+
+-5.957
+
+1.775
+
+-3.355
+
+0.001
+
+type {[}dissKidsAverage{]} ×group {[}Non-ASD{]}
+
+-6.004
+
+2.036
+
+-2.949
+
+0.003
+
+Random Effects
+
+σ2
+
+89.39
+
+τ00 record\_id
+
+46.58
+
+ICC
+
+0.34
+
+N record\_id
+
+186
+
+Observations
+
+372
+
+Marginal R2 / Conditional R2
+
+0.284 / 0.529
+
+\subsubsection{Simple Slopes}\label{simple-slopes}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mlm\_dis\_group\_ss }\OtherTok{\textless{}{-}} \FunctionTok{simple\_slopes}\NormalTok{(mlm\_dis\_group) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{3}\NormalTok{)))}
+
+\NormalTok{mlm\_dis\_group\_ss}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                type   group Test Estimate Std. Error      df t value Pr(>|t|)
+## 1 dissFriendAverage  sstest        -5.957      1.775 329.347  -3.355    0.001
+## 2   dissKidsAverage  sstest       -11.961      1.775 329.347  -6.737   <2e-16
+## 3            sstest     ASD        15.297      1.621 184.000   9.435   <2e-16
+## 4            sstest Non-ASD         9.294      1.231 184.000   7.550   <2e-16
+##   Sig.
+## 1  ***
+## 2  ***
+## 3  ***
+## 4  ***
+\end{verbatim}
+
+\subsubsection{Plot}\label{plot}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{type\_group }\OtherTok{\textless{}{-}} \FunctionTok{plot\_model}\NormalTok{(mlm\_dis\_group, }\AttributeTok{type =} \StringTok{"int"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{breaks =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{),}
+                     \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Friend"}\NormalTok{, }
+                                \StringTok{"Kids"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =} \StringTok{"Perceived Dissimilarity Score"}\NormalTok{, }\AttributeTok{color =} \StringTok{"Group"}\NormalTok{,}
+       \AttributeTok{title =} \StringTok{"Predicted Values of Perceived Dissimilarity"}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{coord\_cartesian}\NormalTok{(}\AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.7}\NormalTok{, }\FloatTok{2.3}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Scale for colour is already present.
+## Adding another scale for colour, which will replace the existing scale.
+## Scale for x is already present.
+## Adding another scale for x, which will replace the existing scale.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{type\_group}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Ignoring unknown labels:
+## * linetype : "group"
+## * shape : "group"
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-9-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggsave}\NormalTok{(}\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/output/figures/type\_group.png"}\NormalTok{, }\AttributeTok{fsep =} \StringTok{""}\NormalTok{),}
+\NormalTok{       type\_group, }\AttributeTok{height =} \DecValTok{5}\NormalTok{, }\AttributeTok{width =} \DecValTok{7}\NormalTok{, }\AttributeTok{dpi =} \DecValTok{300}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Ignoring unknown labels:
+## * linetype : "group"
+## * shape : "group"
+\end{verbatim}
+
+\subsubsection{With covariates}\label{with-covariates}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mlm\_dis\_group\_c }\OtherTok{\textless{}{-}} \FunctionTok{with}\NormalTok{(df\_long, }\FunctionTok{lmer}\NormalTok{(dissimilarity}\SpecialCharTok{\textasciitilde{}}\NormalTok{overalliq }\SpecialCharTok{+}\NormalTok{ otherDiagnosis }\SpecialCharTok{+} 
+\NormalTok{                                        sex }\SpecialCharTok{+}\NormalTok{ ageTime1 }\SpecialCharTok{+}\NormalTok{type}\SpecialCharTok{*}\NormalTok{group }\SpecialCharTok{+} 
+\NormalTok{                                        (}\DecValTok{1}\SpecialCharTok{|}\NormalTok{record\_id)))}
+\FunctionTok{summary}\NormalTok{(mlm\_dis\_group\_c)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+## lmerModLmerTest]
+## Formula: dissimilarity ~ overalliq + otherDiagnosis + sex + ageTime1 +  
+##     type * group + (1 | record_id)
+## 
+## REML criterion at convergence: 2842.3
+## 
+## Scaled residuals: 
+##     Min      1Q  Median      3Q     Max 
+## -3.0099 -0.5789  0.0502  0.5217  3.8175 
+## 
+## Random effects:
+##  Groups    Name        Variance Std.Dev.
+##  record_id (Intercept) 47.66    6.903   
+##  Residual              89.39    9.454   
+## Number of obs: 372, groups:  record_id, 186
+## 
+## Fixed effects:
+##                                   Estimate Std. Error        df t value
+## (Intercept)                       43.93808   10.03555 182.36487   4.378
+## overalliq                         -0.03701    0.05560 180.00000  -0.666
+## otherDiagnosis                     2.28117    2.03702 180.00000   1.120
+## sexMale                            0.30516    1.62286 180.00000   0.188
+## ageTime1                           0.10533    0.60810 180.00001   0.173
+## typedissKidsAverage               15.29744    1.62142 184.00000   9.435
+## groupNon-ASD                      -4.06603    2.29505 263.48262  -1.772
+## typedissKidsAverage:groupNon-ASD  -6.00391    2.03568 184.00000  -2.949
+##                                  Pr(>|t|)    
+## (Intercept)                      2.01e-05 ***
+## overalliq                          0.5066    
+## otherDiagnosis                     0.2643    
+## sexMale                            0.8511    
+## ageTime1                           0.8627    
+## typedissKidsAverage               < 2e-16 ***
+## groupNon-ASD                       0.0776 .  
+## typedissKidsAverage:groupNon-ASD   0.0036 ** 
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Correlation of Fixed Effects:
+##             (Intr) ovrllq othrDg sexMal ageTm1 typdKA gN-ASD
+## overalliq   -0.587                                          
+## otherDignss -0.108 -0.005                                   
+## sexMale     -0.029 -0.077 -0.177                            
+## ageTime1    -0.772 -0.003 -0.024 -0.050                     
+## typdssKdsAv -0.081  0.000  0.000  0.000  0.000              
+## groupNn-ASD -0.104 -0.182  0.539  0.182  0.021  0.353       
+## typKA:N-ASD  0.064  0.000  0.000  0.000  0.000 -0.796 -0.443
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{tab\_model}\NormalTok{(mlm\_dis\_group\_c, }\AttributeTok{digits =} \DecValTok{3}\NormalTok{, }\AttributeTok{show.se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{show.stat =} \ConstantTok{TRUE}\NormalTok{, }
+          \AttributeTok{show.ci =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+~
+
+Dependent variable
+
+Predictors
+
+Estimates
+
+std. Error
+
+Statistic
+
+p
+
+(Intercept)
+
+43.938
+
+10.036
+
+4.378
+
+\textless0.001
+
+overalliq
+
+-0.037
+
+0.056
+
+-0.666
+
+0.506
+
+otherDiagnosis
+
+2.281
+
+2.037
+
+1.120
+
+0.264
+
+sex {[}Male{]}
+
+0.305
+
+1.623
+
+0.188
+
+0.851
+
+ageTime1
+
+0.105
+
+0.608
+
+0.173
+
+0.863
+
+type {[}dissKidsAverage{]}
+
+15.297
+
+1.621
+
+9.435
+
+\textless0.001
+
+group {[}Non-ASD{]}
+
+-4.066
+
+2.295
+
+-1.772
+
+0.077
+
+type {[}dissKidsAverage{]} ×group {[}Non-ASD{]}
+
+-6.004
+
+2.036
+
+-2.949
+
+0.003
+
+Random Effects
+
+σ2
+
+89.39
+
+τ00 record\_id
+
+47.66
+
+ICC
+
+0.35
+
+N record\_id
+
+186
+
+Observations
+
+372
+
+Marginal R2 / Conditional R2
+
+0.286 / 0.534
+
+\subsection{Does whole brain neural similarity moderate the group*type
+interaction}\label{does-whole-brain-neural-similarity-moderate-the-grouptype-interaction}
+
+Non-sig but we have some ASD kids to add no?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mlm\_dis\_group\_neuralsim }\OtherTok{\textless{}{-}} \FunctionTok{with}\NormalTok{(df\_long, }
+                                \FunctionTok{lmer}\NormalTok{(dissimilarity}\SpecialCharTok{\textasciitilde{}}\NormalTok{type}\SpecialCharTok{*}\NormalTok{group}\SpecialCharTok{*}\NormalTok{wholeBrainNeuralSimilarity }\SpecialCharTok{+} 
+\NormalTok{                                       (}\DecValTok{1}\SpecialCharTok{|}\NormalTok{record\_id)))}
+\FunctionTok{summary}\NormalTok{(mlm\_dis\_group\_neuralsim)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+## lmerModLmerTest]
+## Formula: dissimilarity ~ type * group * wholeBrainNeuralSimilarity + (1 |  
+##     record_id)
+## 
+## REML criterion at convergence: 2186.2
+## 
+## Scaled residuals: 
+##      Min       1Q   Median       3Q      Max 
+## -2.92223 -0.52315  0.00952  0.53960  2.69082 
+## 
+## Random effects:
+##  Groups    Name        Variance Std.Dev.
+##  record_id (Intercept) 52.73    7.262   
+##  Residual              79.97    8.943   
+## Number of obs: 294, groups:  record_id, 147
+## 
+## Fixed effects:
+##                                                              Estimate
+## (Intercept)                                                   51.2392
+## typedissKidsAverage                                            0.8373
+## groupNon-ASD                                                 -12.4239
+## wholeBrainNeuralSimilarity                                  -122.1092
+## typedissKidsAverage:groupNon-ASD                              18.3229
+## typedissKidsAverage:wholeBrainNeuralSimilarity               212.6646
+## groupNon-ASD:wholeBrainNeuralSimilarity                       95.0216
+## typedissKidsAverage:groupNon-ASD:wholeBrainNeuralSimilarity -337.8782
+##                                                             Std. Error
+## (Intercept)                                                     7.6495
+## typedissKidsAverage                                             8.3980
+## groupNon-ASD                                                    9.4740
+## wholeBrainNeuralSimilarity                                    101.3373
+## typedissKidsAverage:groupNon-ASD                               10.4010
+## typedissKidsAverage:wholeBrainNeuralSimilarity                111.2528
+## groupNon-ASD:wholeBrainNeuralSimilarity                       121.9140
+## typedissKidsAverage:groupNon-ASD:wholeBrainNeuralSimilarity   133.8429
+##                                                                    df t value
+## (Intercept)                                                  246.9989   6.698
+## typedissKidsAverage                                          143.0000   0.100
+## groupNon-ASD                                                 246.9989  -1.311
+## wholeBrainNeuralSimilarity                                   246.9989  -1.205
+## typedissKidsAverage:groupNon-ASD                             143.0000   1.762
+## typedissKidsAverage:wholeBrainNeuralSimilarity               143.0000   1.912
+## groupNon-ASD:wholeBrainNeuralSimilarity                      246.9989   0.779
+## typedissKidsAverage:groupNon-ASD:wholeBrainNeuralSimilarity  143.0000  -2.524
+##                                                             Pr(>|t|)    
+## (Intercept)                                                 1.41e-10 ***
+## typedissKidsAverage                                           0.9207    
+## groupNon-ASD                                                  0.1910    
+## wholeBrainNeuralSimilarity                                    0.2294    
+## typedissKidsAverage:groupNon-ASD                              0.0803 .  
+## typedissKidsAverage:wholeBrainNeuralSimilarity                0.0579 .  
+## groupNon-ASD:wholeBrainNeuralSimilarity                       0.4365    
+## typedissKidsAverage:groupNon-ASD:wholeBrainNeuralSimilarity   0.0127 *  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Correlation of Fixed Effects:
+##             (Intr) typdKA grN-ASD whlBNS tyKA:N-ASD tKA:BN gN-ASD:
+## typdssKdsAv -0.549                                                
+## groupNn-ASD -0.807  0.443                                         
+## whlBrnNrlSm -0.976  0.536  0.788                                  
+## typKA:N-ASD  0.443 -0.807 -0.549  -0.432                          
+## typdsKA:BNS  0.536 -0.976 -0.432  -0.549  0.788                   
+## grN-ASD:BNS  0.811 -0.445 -0.976  -0.831  0.536      0.456        
+## tKA:N-ASD:B -0.445  0.811  0.536   0.456 -0.976     -0.831 -0.549
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot\_model}\NormalTok{(mlm\_dis\_group\_neuralsim, }\AttributeTok{type =} \StringTok{"int"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [[1]]
+\end{verbatim}
+
+\begin{verbatim}
+## Ignoring unknown labels:
+## * linetype : "group"
+## * shape : "group"
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-11-1.pdf}}
+
+\begin{verbatim}
+## 
+## [[2]]
+\end{verbatim}
+
+\begin{verbatim}
+## Ignoring unknown labels:
+## * linetype : "wholeBrainNeuralSimilarity"
+## * shape : "wholeBrainNeuralSimilarity"
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-11-2.pdf}}
+
+\begin{verbatim}
+## 
+## [[3]]
+\end{verbatim}
+
+\begin{verbatim}
+## Ignoring unknown labels:
+## * linetype : "wholeBrainNeuralSimilarity"
+## * shape : "wholeBrainNeuralSimilarity"
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-11-3.pdf}}
+
+\begin{verbatim}
+## 
+## [[4]]
+\end{verbatim}
+
+\begin{verbatim}
+## Ignoring unknown labels:
+## * linetype : "group"
+## * shape : "group"
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-11-4.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{tab\_model}\NormalTok{(mlm\_dis\_group\_neuralsim, }\AttributeTok{digits =} \DecValTok{3}\NormalTok{, }\AttributeTok{show.se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{show.stat =} \ConstantTok{TRUE}\NormalTok{, }
+          \AttributeTok{show.ci =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+~
+
+Dependent variable
+
+Predictors
+
+Estimates
+
+std. Error
+
+Statistic
+
+p
+
+(Intercept)
+
+51.239
+
+7.650
+
+6.698
+
+\textless0.001
+
+type {[}dissKidsAverage{]}
+
+0.837
+
+8.398
+
+0.100
+
+0.921
+
+group {[}Non-ASD{]}
+
+-12.424
+
+9.474
+
+-1.311
+
+0.191
+
+wholeBrainNeuralSimilarity
+
+-122.109
+
+101.337
+
+-1.205
+
+0.229
+
+type {[}dissKidsAverage{]} ×group {[}Non-ASD{]}
+
+18.323
+
+10.401
+
+1.762
+
+0.079
+
+type {[}dissKidsAverage{]} ×wholeBrainNeuralSimilarity
+
+212.665
+
+111.253
+
+1.912
+
+0.057
+
+group {[}Non-ASD{]} ×wholeBrainNeuralSimilarity
+
+95.022
+
+121.914
+
+0.779
+
+0.436
+
+(type {[}dissKidsAverage{]} ×group {[}Non-ASD{]})
+×wholeBrainNeuralSimilarity
+
+-337.878
+
+133.843
+
+-2.524
+
+0.012
+
+Random Effects
+
+σ2
+
+79.97
+
+τ00 record\_id
+
+52.73
+
+ICC
+
+0.40
+
+N record\_id
+
+147
+
+Observations
+
+294
+
+Marginal R2 / Conditional R2
+
+0.305 / 0.581
+
+\subsubsection{Plot mlm}\label{plot-mlm}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{type\_group\_ns }\OtherTok{\textless{}{-}} \FunctionTok{plot\_model}\NormalTok{(mlm\_dis\_group\_neuralsim, }\AttributeTok{type =} \StringTok{"pred"}\NormalTok{, }
+           \AttributeTok{terms =} \FunctionTok{c}\NormalTok{(}\StringTok{"type"}\NormalTok{, }\StringTok{"group"}\NormalTok{, }\StringTok{"wholeBrainNeuralSimilarity"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Austistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{breaks =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{),}
+                     \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Friend"}\NormalTok{, }
+                                \StringTok{"Kids"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =} \StringTok{"Perceived Dissimilarity Score"}\NormalTok{, }\AttributeTok{color =} \StringTok{"Group"}\NormalTok{,}
+       \AttributeTok{title =} \StringTok{"Predicted Values of Perceived Dissimilarity"}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{coord\_cartesian}\NormalTok{(}\AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.7}\NormalTok{, }\FloatTok{2.3}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Scale for colour is already present.
+## Adding another scale for colour, which will replace the existing scale.
+## Scale for x is already present.
+## Adding another scale for x, which will replace the existing scale.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{type\_group\_ns}\SpecialCharTok{$}\NormalTok{data}\SpecialCharTok{$}\NormalTok{facet }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(type\_group\_ns}\SpecialCharTok{$}\NormalTok{data}\SpecialCharTok{$}\NormalTok{facet }\SpecialCharTok{==} \StringTok{"wholeBrainNeuralSimilarity = 0.06"}\NormalTok{, }
+                          \StringTok{"Whole{-}Brain Neural Similarity = 0.06"}\NormalTok{,}
+                          \FunctionTok{ifelse}\NormalTok{(type\_group\_ns}\SpecialCharTok{$}\NormalTok{data}\SpecialCharTok{$}\NormalTok{facet }\SpecialCharTok{==} \StringTok{"wholeBrainNeuralSimilarity = 0.08"}\NormalTok{,}
+                                 \StringTok{"Whole{-}Brain Neural Similarity = 0.08"}\NormalTok{,}
+                                 \FunctionTok{ifelse}\NormalTok{(type\_group\_ns}\SpecialCharTok{$}\NormalTok{data}\SpecialCharTok{$}\NormalTok{facet }\SpecialCharTok{==} \StringTok{"wholeBrainNeuralSimilarity = 0.1"}\NormalTok{,}
+                                        \StringTok{"Whole{-}Brain Neural Similarity = 0.1"}\NormalTok{, }\ConstantTok{NA}\NormalTok{)))}
+
+\NormalTok{type\_group\_ns}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Ignoring unknown labels:
+## * linetype : "group"
+## * shape : "group"
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-12-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggsave}\NormalTok{(}\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/output/figures/type\_group\_ns.png"}\NormalTok{, }\AttributeTok{fsep =} \StringTok{""}\NormalTok{),}
+\NormalTok{       type\_group\_ns, }\AttributeTok{height =} \DecValTok{5}\NormalTok{, }\AttributeTok{width =} \DecValTok{10}\NormalTok{, }\AttributeTok{dpi =} \DecValTok{300}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Ignoring unknown labels:
+## * linetype : "group"
+## * shape : "group"
+\end{verbatim}
+
+\subsubsection{Plot kids*group
+interaction}\label{plot-kidsgroup-interaction}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lm }\OtherTok{\textless{}{-}} \FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{lm}\NormalTok{(wholeBrainNeuralSimilarity }\SpecialCharTok{\textasciitilde{}}\NormalTok{ group}\SpecialCharTok{*}\NormalTok{dissKidsAverage))}
+\NormalTok{lm\_ss }\OtherTok{\textless{}{-}} \FunctionTok{simple\_slopes}\NormalTok{(lm) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{3}\NormalTok{)))}
+
+\NormalTok{lm\_ss}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     group dissKidsAverage Test Estimate Std. Error t value  df Pr(>|t|) Sig.
+## 1     ASD          sstest         0.000      0.000   0.935 143    0.351     
+## 2 Non-ASD          sstest         0.000      0.000  -2.398 143    0.018    *
+## 3  sstest       37.281396         0.015      0.006   2.530 143    0.013    *
+## 4  sstest       49.860839         0.007      0.004   2.042 143    0.043    *
+## 5  sstest       62.440283         0.000      0.004   0.041 143    0.967
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{group\_kids }\OtherTok{\textless{}{-}}\NormalTok{ df\_wide }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{group =}\NormalTok{ dplyr}\SpecialCharTok{::}\FunctionTok{recode}\NormalTok{(group, }\StringTok{\textasciigrave{}}\AttributeTok{1}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"Non{-}ASD"}\NormalTok{, }\StringTok{\textasciigrave{}}\AttributeTok{2}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"ASD"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(dissKidsAverage, wholeBrainNeuralSimilarity, }
+           \AttributeTok{color =}\NormalTok{ group, }\AttributeTok{fill =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{stat\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{"Perceived Dissimilarity to Kids Score"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Whole{-}Brain Neural Similarity"}\NormalTok{,}
+       \AttributeTok{color =} \StringTok{"Group"}\NormalTok{,}
+       \AttributeTok{fill =} \StringTok{"Group"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"text"}\NormalTok{,}
+           \AttributeTok{x =} \DecValTok{13}\NormalTok{,}
+           \AttributeTok{y =}\NormalTok{ .}\DecValTok{095}\NormalTok{,}
+           \AttributeTok{label =} \StringTok{"*"}\NormalTok{,}
+           \AttributeTok{color =} \StringTok{"\#7609BE"}\NormalTok{,}
+           \AttributeTok{size =} \DecValTok{10}\NormalTok{)}
+
+\NormalTok{group\_kids}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 48 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 48 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-13-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggsave}\NormalTok{(}\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/output/figures/group\_kids.png"}\NormalTok{, }\AttributeTok{fsep =} \StringTok{""}\NormalTok{),}
+\NormalTok{       group\_kids, }\AttributeTok{height =} \DecValTok{5}\NormalTok{, }\AttributeTok{width =} \DecValTok{7}\NormalTok{, }\AttributeTok{dpi =} \DecValTok{300}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 48 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+## Removed 48 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\subsubsection{With covariates}\label{with-covariates-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mlm\_dis\_group\_neuralsim\_c }\OtherTok{\textless{}{-}} \FunctionTok{with}\NormalTok{(df\_long, }\FunctionTok{lmer}\NormalTok{(dissimilarity}\SpecialCharTok{\textasciitilde{}}\NormalTok{overalliq }\SpecialCharTok{+} 
+\NormalTok{                                                otherDiagnosis }\SpecialCharTok{+}\NormalTok{ sex }\SpecialCharTok{+}\NormalTok{ ageTime1 }\SpecialCharTok{+} 
+\NormalTok{                                          type}\SpecialCharTok{*}\NormalTok{group}\SpecialCharTok{*}\NormalTok{wholeBrainNeuralSimilarity }\SpecialCharTok{+} 
+\NormalTok{                                        (}\DecValTok{1}\SpecialCharTok{|}\NormalTok{record\_id)))}
+\FunctionTok{summary}\NormalTok{(mlm\_dis\_group\_neuralsim\_c)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+## lmerModLmerTest]
+## Formula: dissimilarity ~ overalliq + otherDiagnosis + sex + ageTime1 +  
+##     type * group * wholeBrainNeuralSimilarity + (1 | record_id)
+## 
+## REML criterion at convergence: 2179.2
+## 
+## Scaled residuals: 
+##     Min      1Q  Median      3Q     Max 
+## -2.8730 -0.5286 -0.0018  0.5181  2.7401 
+## 
+## Random effects:
+##  Groups    Name        Variance Std.Dev.
+##  record_id (Intercept) 53.44    7.310   
+##  Residual              79.97    8.943   
+## Number of obs: 294, groups:  record_id, 147
+## 
+## Fixed effects:
+##                                                               Estimate
+## (Intercept)                                                   44.60387
+## overalliq                                                     -0.03758
+## otherDiagnosis                                                 2.03249
+## sexMale                                                        1.66506
+## ageTime1                                                       0.62169
+## typedissKidsAverage                                            0.83735
+## groupNon-ASD                                                  -9.95301
+## wholeBrainNeuralSimilarity                                  -125.68335
+## typedissKidsAverage:groupNon-ASD                              18.32285
+## typedissKidsAverage:wholeBrainNeuralSimilarity               212.66456
+## groupNon-ASD:wholeBrainNeuralSimilarity                       92.00657
+## typedissKidsAverage:groupNon-ASD:wholeBrainNeuralSimilarity -337.87825
+##                                                             Std. Error
+## (Intercept)                                                   14.11892
+## overalliq                                                      0.06607
+## otherDiagnosis                                                 2.37994
+## sexMale                                                        1.81024
+## ageTime1                                                       0.69271
+## typedissKidsAverage                                            8.39799
+## groupNon-ASD                                                   9.72418
+## wholeBrainNeuralSimilarity                                   102.48435
+## typedissKidsAverage:groupNon-ASD                              10.40104
+## typedissKidsAverage:wholeBrainNeuralSimilarity               111.25277
+## groupNon-ASD:wholeBrainNeuralSimilarity                      124.38939
+## typedissKidsAverage:groupNon-ASD:wholeBrainNeuralSimilarity  133.84289
+##                                                                     df t value
+## (Intercept)                                                  165.76598   3.159
+## overalliq                                                    139.00000  -0.569
+## otherDiagnosis                                               139.00000   0.854
+## sexMale                                                      139.00000   0.920
+## ageTime1                                                     139.00000   0.897
+## typedissKidsAverage                                          143.00000   0.100
+## groupNon-ASD                                                 235.87638  -1.024
+## wholeBrainNeuralSimilarity                                   238.85510  -1.226
+## typedissKidsAverage:groupNon-ASD                             143.00000   1.762
+## typedissKidsAverage:wholeBrainNeuralSimilarity               143.00000   1.912
+## groupNon-ASD:wholeBrainNeuralSimilarity                      237.07006   0.740
+## typedissKidsAverage:groupNon-ASD:wholeBrainNeuralSimilarity  143.00000  -2.524
+##                                                             Pr(>|t|)   
+## (Intercept)                                                  0.00188 **
+## overalliq                                                    0.57044   
+## otherDiagnosis                                               0.39457   
+## sexMale                                                      0.35927   
+## ageTime1                                                     0.37101   
+## typedissKidsAverage                                          0.92072   
+## groupNon-ASD                                                 0.30710   
+## wholeBrainNeuralSimilarity                                   0.22127   
+## typedissKidsAverage:groupNon-ASD                             0.08027 . 
+## typedissKidsAverage:wholeBrainNeuralSimilarity               0.05794 . 
+## groupNon-ASD:wholeBrainNeuralSimilarity                      0.46023   
+## typedissKidsAverage:groupNon-ASD:wholeBrainNeuralSimilarity  0.01268 * 
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Correlation of Fixed Effects:
+##             (Intr) ovrllq othrDg sexMal ageTm1 typdKA grN-ASD whlBNS tyKA:N-ASD
+## overalliq   -0.551                                                             
+## otherDignss -0.004 -0.092                                                      
+## sexMale     -0.101 -0.061 -0.132                                               
+## ageTime1    -0.653  0.078 -0.016 -0.019                                        
+## typdssKdsAv -0.297  0.000  0.000  0.000  0.000                                 
+## groupNn-ASD -0.493  0.033  0.054  0.190  0.022  0.432                          
+## whlBrnNrlSm -0.501 -0.005 -0.091  0.093 -0.047  0.530  0.773                   
+## typKA:N-ASD  0.240  0.000  0.000  0.000  0.000 -0.807 -0.535  -0.428           
+## typdsKA:BNS  0.290  0.000  0.000  0.000  0.000 -0.976 -0.421  -0.543  0.788    
+## grN-ASD:BNS  0.492 -0.076  0.103 -0.146 -0.010 -0.436 -0.962  -0.829  0.525    
+## tKA:N-ASD:B -0.241  0.000  0.000  0.000  0.000  0.811  0.522   0.451 -0.976    
+##             tKA:BN gN-ASD:
+## overalliq                 
+## otherDignss               
+## sexMale                   
+## ageTime1                  
+## typdssKdsAv               
+## groupNn-ASD               
+## whlBrnNrlSm               
+## typKA:N-ASD               
+## typdsKA:BNS               
+## grN-ASD:BNS  0.447        
+## tKA:N-ASD:B -0.831 -0.538
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{tab\_model}\NormalTok{(mlm\_dis\_group\_neuralsim\_c, }\AttributeTok{digits =} \DecValTok{3}\NormalTok{, }\AttributeTok{show.se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{show.stat =} \ConstantTok{TRUE}\NormalTok{, }
+          \AttributeTok{show.ci =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+~
+
+Dependent variable
+
+Predictors
+
+Estimates
+
+std. Error
+
+Statistic
+
+p
+
+(Intercept)
+
+44.604
+
+14.119
+
+3.159
+
+0.002
+
+overalliq
+
+-0.038
+
+0.066
+
+-0.569
+
+0.570
+
+otherDiagnosis
+
+2.032
+
+2.380
+
+0.854
+
+0.394
+
+sex {[}Male{]}
+
+1.665
+
+1.810
+
+0.920
+
+0.358
+
+ageTime1
+
+0.622
+
+0.693
+
+0.897
+
+0.370
+
+type {[}dissKidsAverage{]}
+
+0.837
+
+8.398
+
+0.100
+
+0.921
+
+group {[}Non-ASD{]}
+
+-9.953
+
+9.724
+
+-1.024
+
+0.307
+
+wholeBrainNeuralSimilarity
+
+-125.683
+
+102.484
+
+-1.226
+
+0.221
+
+type {[}dissKidsAverage{]} ×group {[}Non-ASD{]}
+
+18.323
+
+10.401
+
+1.762
+
+0.079
+
+type {[}dissKidsAverage{]} ×wholeBrainNeuralSimilarity
+
+212.665
+
+111.253
+
+1.912
+
+0.057
+
+group {[}Non-ASD{]} ×wholeBrainNeuralSimilarity
+
+92.007
+
+124.389
+
+0.740
+
+0.460
+
+(type {[}dissKidsAverage{]} ×group {[}Non-ASD{]})
+×wholeBrainNeuralSimilarity
+
+-337.878
+
+133.843
+
+-2.524
+
+0.012
+
+Random Effects
+
+σ2
+
+79.97
+
+τ00 record\_id
+
+53.44
+
+ICC
+
+0.40
+
+N record\_id
+
+147
+
+Observations
+
+294
+
+Marginal R2 / Conditional R2
+
+0.311 / 0.587
+
+\subsection{group*type on neural sim}\label{grouptype-on-neural-sim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{m3 }\OtherTok{\textless{}{-}} \StringTok{"}
+\StringTok{wholeBrainNeuralSimilarity \textasciitilde{} group + dissKidsAverage + dissFriendAverage + g.dk + }
+\StringTok{                             g.df           }
+\StringTok{"}
+
+\NormalTok{m3\_fit }\OtherTok{\textless{}{-}} \FunctionTok{sem}\NormalTok{(}\AttributeTok{model =}\NormalTok{ m3,}
+              \AttributeTok{data =}\NormalTok{ df\_wide\_lavaan,}
+              \AttributeTok{fixed.x =} \ConstantTok{FALSE}\NormalTok{,}
+              \AttributeTok{missing =} \StringTok{"fiml"}\NormalTok{)}
+
+\FunctionTok{summary}\NormalTok{(m3\_fit)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## lavaan 0.7-2 ended normally after 88 iterations
+## 
+##   Estimator                                         ML
+##   Optimization method                           NLMINB
+##   Number of model parameters                        27
+## 
+##   Number of observations                           195
+##   Number of missing patterns                         4
+## 
+## Model Test User Model:
+##                                                       
+##   Test statistic                                 0.000
+##   Degrees of freedom                                 0
+## 
+## Parameter Estimates:
+## 
+##   Standard errors                             Standard
+##   Information                                 Observed
+##   Observed information based on                Hessian
+## 
+## Regressions:
+##                                Estimate  Std.Err  z-value  P(>|z|)
+##   wholeBrainNeuralSimilarity ~                                    
+##     group                        -0.290    0.155   -1.874    0.061
+##     dissKidsAverag               -0.115    0.040   -2.839    0.005
+##     dissFriendAvrg                0.048    0.038    1.267    0.205
+##     g.dk                          0.073    0.028    2.560    0.010
+##     g.df                         -0.036    0.024   -1.477    0.140
+## 
+## Covariances:
+##                        Estimate  Std.Err  z-value  P(>|z|)
+##   group ~~                                                
+##     dissKidsAverag        0.276    0.048    5.718    0.000
+##     dissFriendAvrg        0.137    0.045    3.081    0.002
+##     g.dk                  1.634    0.176    9.294    0.000
+##     g.df                  1.139    0.133    8.590    0.000
+##   dissKidsAverage ~~                                      
+##     dissFriendAvrg        0.625    0.122    5.103    0.000
+##     g.dk                  3.728    0.441    8.453    0.000
+##     g.df                  1.948    0.310    6.283    0.000
+##   dissFriendAverage ~~                                    
+##     g.dk                  1.556    0.360    4.317    0.000
+##     g.df                  2.782    0.339    8.201    0.000
+##   g.dk ~~                                                 
+##     g.df                  8.879    1.044    8.507    0.000
+## 
+## Intercepts:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .whlBrnNrlSmlrt    1.243    0.202    6.138    0.000
+##     group             1.364    0.034   39.588    0.000
+##     dissKidsAverag    5.100    0.092   55.612    0.000
+##     dissFriendAvrg    3.952    0.090   43.745    0.000
+##     g.dk              7.233    0.273   26.524    0.000
+##     g.df              5.529    0.217   25.439    0.000
+## 
+## Variances:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .whlBrnNrlSmlrt    0.027    0.003    8.649    0.000
+##     group             0.232    0.023    9.874    0.000
+##     dissKidsAverag    1.579    0.163    9.662    0.000
+##     dissFriendAvrg    1.522    0.158    9.650    0.000
+##     g.dk             14.362    1.467    9.793    0.000
+##     g.df              9.046    0.929    9.739    0.000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{lavInspect}\NormalTok{(m3\_fit, }\StringTok{"r2"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## wholeBrainNeuralSimilarity 
+##                      0.091
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lm }\OtherTok{\textless{}{-}} \FunctionTok{with}\NormalTok{(df\_wide, }\FunctionTok{lm}\NormalTok{(wholeBrainNeuralSimilarity }\SpecialCharTok{\textasciitilde{}}\NormalTok{ group}\SpecialCharTok{*}\NormalTok{dissKidsAverage }\SpecialCharTok{+}
+\NormalTok{                         group}\SpecialCharTok{*}\NormalTok{dissFriendAverage))}
+
+\NormalTok{lm\_ss }\OtherTok{\textless{}{-}} \FunctionTok{simple\_slopes}\NormalTok{(lm) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{3}\NormalTok{)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in formula.character(object, env = baseenv()): Using formula(x) is deprecated when x is a character vector of length > 1.
+##   Consider formula(paste(x, collapse = " ")) instead.
+## Warning in formula.character(object, env = baseenv()): Using formula(x) is deprecated when x is a character vector of length > 1.
+##   Consider formula(paste(x, collapse = " ")) instead.
+## Warning in formula.character(object, env = baseenv()): Using formula(x) is deprecated when x is a character vector of length > 1.
+##   Consider formula(paste(x, collapse = " ")) instead.
+## Warning in formula.character(object, env = baseenv()): Using formula(x) is deprecated when x is a character vector of length > 1.
+##   Consider formula(paste(x, collapse = " ")) instead.
+## Warning in formula.character(object, env = baseenv()): Using formula(x) is deprecated when x is a character vector of length > 1.
+##   Consider formula(paste(x, collapse = " ")) instead.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lm\_ss}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     group dissKidsAverage Test Estimate Std. Error t value  df Pr(>|t|) Sig.
+## 1     ASD          sstest         0.000      0.000   1.303 141    0.195     
+## 2 Non-ASD          sstest         0.000      0.000  -2.464 141    0.015    *
+## 3  sstest       37.281396         0.002      0.010   0.243 141    0.808     
+## 4  sstest       49.860839        -0.007      0.010  -0.646 141    0.519     
+## 5  sstest       62.440283        -0.016      0.012  -1.353 141    0.178
+\end{verbatim}
+
+\subsection{Moderation}\label{moderation}
+
+We can see that when accounting for feelings of dissimilarity, the
+effect of group disappears
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{m1 }\OtherTok{\textless{}{-}} \StringTok{"}
+\StringTok{lonelinessTime1 \textasciitilde{} group + dissKidsAverage + dissFriendAverage + g.dk + g.df          }
+\StringTok{"}
+
+\NormalTok{m1\_fit }\OtherTok{\textless{}{-}} \FunctionTok{sem}\NormalTok{(}\AttributeTok{model =}\NormalTok{ m1,}
+              \AttributeTok{data =}\NormalTok{ df\_wide\_lavaan,}
+              \AttributeTok{fixed.x =} \ConstantTok{FALSE}\NormalTok{,}
+              \AttributeTok{missing =} \StringTok{"fiml"}\NormalTok{)}
+
+\FunctionTok{summary}\NormalTok{(m1\_fit)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## lavaan 0.7-2 ended normally after 92 iterations
+## 
+##   Estimator                                         ML
+##   Optimization method                           NLMINB
+##   Number of model parameters                        27
+## 
+##   Number of observations                           195
+##   Number of missing patterns                         4
+## 
+## Model Test User Model:
+##                                                       
+##   Test statistic                                 0.000
+##   Degrees of freedom                                 0
+## 
+## Parameter Estimates:
+## 
+##   Standard errors                             Standard
+##   Information                                 Observed
+##   Observed information based on                Hessian
+## 
+## Regressions:
+##                     Estimate  Std.Err  z-value  P(>|z|)
+##   lonelinessTime1 ~                                    
+##     group              3.247    8.746    0.371    0.710
+##     dissKidsAverag     4.887    2.409    2.029    0.042
+##     dissFriendAvrg    -0.627    2.277   -0.275    0.783
+##     g.dk              -0.358    1.565   -0.229    0.819
+##     g.df               1.041    1.434    0.726    0.468
+## 
+## Covariances:
+##                        Estimate  Std.Err  z-value  P(>|z|)
+##   group ~~                                                
+##     dissKidsAverag        0.273    0.048    5.689    0.000
+##     dissFriendAvrg        0.136    0.044    3.055    0.002
+##     g.dk                  1.628    0.175    9.294    0.000
+##     g.df                  1.137    0.132    8.589    0.000
+##   dissKidsAverage ~~                                      
+##     dissFriendAvrg        0.620    0.121    5.106    0.000
+##     g.dk                  3.696    0.436    8.478    0.000
+##     g.df                  1.927    0.307    6.275    0.000
+##   dissFriendAverage ~~                                    
+##     g.dk                  1.540    0.358    4.307    0.000
+##     g.df                  2.773    0.338    8.210    0.000
+##   g.dk ~~                                                 
+##     g.df                  8.837    1.038    8.515    0.000
+## 
+## Intercepts:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .lonelinessTim1   11.958   12.077    0.990    0.322
+##     group             1.364    0.034   39.588    0.000
+##     dissKidsAverag    5.093    0.091   55.859    0.000
+##     dissFriendAvrg    3.948    0.090   43.770    0.000
+##     g.dk              7.225    0.272   26.583    0.000
+##     g.df              5.523    0.217   25.446    0.000
+## 
+## Variances:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .lonelinessTim1  120.953   12.435    9.727    0.000
+##     group             0.232    0.023    9.874    0.000
+##     dissKidsAverag    1.569    0.162    9.714    0.000
+##     dissFriendAvrg    1.519    0.157    9.665    0.000
+##     g.dk             14.283    1.456    9.810    0.000
+##     g.df              9.026    0.926    9.750    0.000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{lavInspect}\NormalTok{(m1\_fit, }\StringTok{"r2"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## lonelinessTime1 
+##           0.322
+\end{verbatim}
+
+\subsubsection{Visualize m1}\label{visualize-m1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(df\_wide, }\FunctionTok{aes}\NormalTok{(dissKidsAverage, lonelinessTime1, }\AttributeTok{color =}\NormalTok{ group, }
+                           \AttributeTok{fill =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{stat\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 11 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 11 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-17-1.pdf}}
+
+\subsubsection{m1 with covariates}\label{m1-with-covariates}
+
+covariates do not change main results
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{m1c }\OtherTok{\textless{}{-}} \StringTok{"}
+\StringTok{lonelinessTime1 \textasciitilde{} overalliq + otherDiagnosis + sex + ageTime1 + group + }
+\StringTok{                  dissKidsAverage + dissFriendAverage + g.dk + g.df           }
+\StringTok{"}
+
+\NormalTok{m1c\_fit }\OtherTok{\textless{}{-}} \FunctionTok{sem}\NormalTok{(}\AttributeTok{model =}\NormalTok{ m1c,}
+               \AttributeTok{data =}\NormalTok{ df\_wide\_lavaan,}
+               \AttributeTok{fixed.x =} \ConstantTok{FALSE}\NormalTok{,}
+               \AttributeTok{missing =} \StringTok{"fiml"}\NormalTok{)}
+
+\FunctionTok{summary}\NormalTok{(m1c\_fit)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## lavaan 0.7-2 ended normally after 200 iterations
+## 
+##   Estimator                                         ML
+##   Optimization method                           NLMINB
+##   Number of model parameters                        65
+## 
+##   Number of observations                           195
+##   Number of missing patterns                         4
+## 
+## Model Test User Model:
+##                                                       
+##   Test statistic                                 0.000
+##   Degrees of freedom                                 0
+## 
+## Parameter Estimates:
+## 
+##   Standard errors                             Standard
+##   Information                                 Observed
+##   Observed information based on                Hessian
+## 
+## Regressions:
+##                     Estimate  Std.Err  z-value  P(>|z|)
+##   lonelinessTime1 ~                                    
+##     overalliq          0.107    0.062    1.725    0.085
+##     otherDiagnosis    -0.501    2.276   -0.220    0.826
+##     sex               -2.639    1.806   -1.462    0.144
+##     ageTime1           1.688    0.678    2.489    0.013
+##     group              3.899    8.935    0.436    0.663
+##     dissKidsAverag     4.996    2.365    2.113    0.035
+##     dissFriendAvrg    -1.074    2.233   -0.481    0.630
+##     g.dk              -0.471    1.540   -0.306    0.760
+##     g.df               1.463    1.410    1.037    0.300
+## 
+## Covariances:
+##                        Estimate  Std.Err  z-value  P(>|z|)
+##   overalliq ~~                                            
+##     otherDiagnosis       -0.852    0.448   -1.899    0.058
+##     sex                  -0.125    0.452   -0.277    0.782
+##     ageTime1             -0.412    1.082   -0.381    0.703
+##     group                -1.413    0.463   -3.053    0.002
+##     dissKidsAverag       -1.600    1.202   -1.331    0.183
+##     dissFriendAvrg       -2.278    1.195   -1.906    0.057
+##     g.dk                 -9.128    3.623   -2.519    0.012
+##     g.df                 -9.533    2.926   -3.258    0.001
+##   otherDiagnosis ~~                                       
+##     sex                   0.087    0.017    5.001    0.000
+##     ageTime1              0.046    0.039    1.172    0.241
+##     group                 0.154    0.020    7.813    0.000
+##     dissKidsAverag        0.200    0.045    4.401    0.000
+##     dissFriendAvrg        0.132    0.044    3.027    0.002
+##     g.dk                  1.086    0.150    7.230    0.000
+##     g.df                  0.796    0.117    6.789    0.000
+##   sex ~~                                                  
+##     ageTime1              0.045    0.040    1.123    0.261
+##     group                 0.092    0.018    5.135    0.000
+##     dissKidsAverag        0.091    0.044    2.048    0.041
+##     dissFriendAvrg        0.089    0.044    2.028    0.043
+##     g.dk                  0.628    0.138    4.542    0.000
+##     g.df                  0.525    0.111    4.732    0.000
+##   ageTime1 ~~                                             
+##     group                 0.040    0.040    1.011    0.312
+##     dissKidsAverag        0.052    0.104    0.496    0.620
+##     dissFriendAvrg        0.068    0.103    0.664    0.507
+##     g.dk                  0.247    0.313    0.788    0.431
+##     g.df                  0.238    0.249    0.953    0.341
+##   group ~~                                                
+##     dissKidsAverag        0.273    0.048    5.683    0.000
+##     dissFriendAvrg        0.135    0.044    3.035    0.002
+##     g.dk                  1.628    0.175    9.295    0.000
+##     g.df                  1.136    0.132    8.586    0.000
+##   dissKidsAverage ~~                                      
+##     dissFriendAvrg        0.620    0.121    5.108    0.000
+##     g.dk                  3.694    0.436    8.476    0.000
+##     g.df                  1.927    0.307    6.278    0.000
+##   dissFriendAverage ~~                                    
+##     g.dk                  1.536    0.357    4.296    0.000
+##     g.df                  2.771    0.337    8.213    0.000
+##   g.dk ~~                                                 
+##     g.df                  8.828    1.037    8.515    0.000
+## 
+## Intercepts:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .lonelinessTim1  -18.382   16.626   -1.106    0.269
+##     overalliq       112.713    0.939  120.056    0.000
+##     otherDiagnosis    0.338    0.034    9.988    0.000
+##     sex               1.636    0.034   47.475    0.000
+##     ageTime1         12.808    0.082  155.303    0.000
+##     group             1.364    0.034   39.588    0.000
+##     dissKidsAverag    5.094    0.091   55.857    0.000
+##     dissFriendAvrg    3.946    0.090   43.746    0.000
+##     g.dk              7.228    0.272   26.595    0.000
+##     g.df              5.522    0.217   25.460    0.000
+## 
+## Variances:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .lonelinessTim1  114.309   11.756    9.723    0.000
+##     overalliq       171.877   17.407    9.874    0.000
+##     otherDiagnosis    0.224    0.023    9.874    0.000
+##     sex               0.232    0.023    9.874    0.000
+##     ageTime1          1.326    0.134    9.874    0.000
+##     group             0.232    0.023    9.874    0.000
+##     dissKidsAverag    1.569    0.162    9.713    0.000
+##     dissFriendAvrg    1.521    0.157    9.659    0.000
+##     g.dk             14.281    1.456    9.811    0.000
+##     g.df              9.014    0.924    9.757    0.000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{lavInspect}\NormalTok{(m1c\_fit, }\StringTok{"r2"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## lonelinessTime1 
+##           0.361
+\end{verbatim}
+
+\subsection{Does disimilarity mediate group\textasciitilde loneliness
+relation?}\label{does-disimilarity-mediate-grouploneliness-relation}
+
+\subsubsection{Mediate longitudinal}\label{mediate-longitudinal}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{m2l }\OtherTok{\textless{}{-}} \StringTok{" }
+\StringTok{\# direct effect}
+\StringTok{lonelinessTime3 \textasciitilde{} lonelinessTime1 + lonelinessTime2 + c*group}
+
+\StringTok{\# mediator}
+\StringTok{dissKidsAverage \textasciitilde{} a1*group}
+\StringTok{lonelinessTime3 \textasciitilde{} b1*dissKidsAverage}
+\StringTok{wholeBrainNeuralSimilarity \textasciitilde{} a2*group}
+\StringTok{lonelinessTime3 \textasciitilde{}b2*wholeBrainNeuralSimilarity}
+
+
+\StringTok{\# indirect effect (a*b)}
+\StringTok{ab1 := a1*b1}
+\StringTok{ab2 := a2*b2}
+
+
+\StringTok{\# total effect}
+\StringTok{total1 := c + (a1*b1)}
+\StringTok{total2 := c + (a2*b2)}
+\StringTok{"}
+
+\NormalTok{m2l\_fit }\OtherTok{\textless{}{-}} \FunctionTok{sem}\NormalTok{(}\AttributeTok{model =}\NormalTok{ m2l,}
+               \AttributeTok{data =}\NormalTok{ df\_wide\_lavaan,}
+               \AttributeTok{fixed.x =} \ConstantTok{FALSE}\NormalTok{,}
+               \AttributeTok{missing =} \StringTok{"fiml"}\NormalTok{,}
+               \AttributeTok{se =} \StringTok{"bootstrap"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: lavaan->lav_data_full():  
+##    some observed variances are (at least) a factor 1000 times larger than 
+##    others; use varTable(fit) to investigate
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(m2l\_fit)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## lavaan 0.7-2 ended normally after 66 iterations
+## 
+##   Estimator                                         ML
+##   Optimization method                           NLMINB
+##   Number of model parameters                        22
+## 
+##   Number of observations                           195
+##   Number of missing patterns                        15
+## 
+## Model Test User Model:
+##                                                       
+##   Test statistic                                43.945
+##   Degrees of freedom                                 5
+##   P-value (Chi-square)                           0.000
+## 
+## Parameter Estimates:
+## 
+##   Standard errors                            Bootstrap
+##   Number of requested bootstrap draws             1000
+##   Number of successful bootstrap draws            1000
+## 
+## Regressions:
+##                                Estimate  Std.Err  z-value  P(>|z|)
+##   lonelinessTime3 ~                                               
+##     lnlnssTm1                    -0.072    0.121   -0.597    0.550
+##     lnlnssTm2                     0.649    0.120    5.405    0.000
+##     group      (c)                2.218    2.528    0.877    0.380
+##   dissKidsAverage ~                                               
+##     group     (a1)                1.194    0.175    6.814    0.000
+##   lonelinessTime3 ~                                               
+##     dssKdsAvr (b1)                2.232    0.885    2.521    0.012
+##   wholeBrainNeuralSimilarity ~                                    
+##     group     (a2)               -0.064    0.030   -2.102    0.036
+##   lonelinessTime3 ~                                               
+##     whlBrnNrS (b2)               -3.204    5.159   -0.621    0.535
+## 
+## Covariances:
+##                      Estimate  Std.Err  z-value  P(>|z|)
+##   lonelinessTime1 ~~                                    
+##     lonelinessTim2    122.731   18.162    6.757    0.000
+##     group               2.580    0.497    5.195    0.000
+##   lonelinessTime2 ~~                                    
+##     group               2.010    0.617    3.258    0.001
+## 
+## Intercepts:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .lonelinessTim3    4.787    5.787    0.827    0.408
+##    .dissKidsAverag    3.472    0.251   13.854    0.000
+##    .whlBrnNrlSmlrt    0.867    0.042   20.486    0.000
+##     lonelinessTim1   41.897    0.974   43.024    0.000
+##     lonelinessTim2   44.122    1.139   38.727    0.000
+##     group             1.364    0.034   39.594    0.000
+## 
+## Variances:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .lonelinessTim3   50.699    8.724    5.811    0.000
+##    .dissKidsAverag    1.249    0.159    7.851    0.000
+##    .whlBrnNrlSmlrt    0.029    0.003    8.554    0.000
+##     lonelinessTim1  177.773   23.154    7.678    0.000
+##     lonelinessTim2  175.432   27.389    6.405    0.000
+##     group             0.232    0.009   24.665    0.000
+## 
+## Defined Parameters:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##     ab1               2.666    1.141    2.337    0.019
+##     ab2               0.204    0.365    0.558    0.577
+##     total1            4.883    2.215    2.205    0.027
+##     total2            2.422    2.493    0.972    0.331
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{lavInspect}\NormalTok{(m2l\_fit, }\StringTok{"r2"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##            lonelinessTime3            dissKidsAverage 
+##                      0.632                      0.209 
+## wholeBrainNeuralSimilarity 
+##                      0.032
+\end{verbatim}
+
+\paragraph{Visualize mediation by
+scale}\label{visualize-mediation-by-scale}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{get\_layout}\NormalTok{(m2l\_fit)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      [,1]    [,2]              [,3]              [,4]                        
+## [1,] "a2*b2" "ab2"             "dissKidsAverage" "c+(a2*b2)"                 
+## [2,] "a1*b1" "lonelinessTime2" ""                "group"                     
+## [3,] "ab1"   "lonelinessTime1" "lonelinessTime3" "wholeBrainNeuralSimilarity"
+##      [,5]       
+## [1,] "total2"   
+## [2,] "c+(a1*b1)"
+## [3,] "total1"   
+## attr(,"class")
+## [1] "layout_matrix" "matrix"        "array"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{m2l\_layout }\OtherTok{\textless{}{-}} \FunctionTok{get\_layout}\NormalTok{(}\StringTok{""}\NormalTok{, }\StringTok{"dissKidsAverage"}\NormalTok{, }\StringTok{""}\NormalTok{,}
+                         \StringTok{""}\NormalTok{, }\StringTok{""}\NormalTok{, }\StringTok{""}\NormalTok{,}
+                         \StringTok{""}\NormalTok{, }\StringTok{"wholeBrainNeuralSimilarity"}\NormalTok{, }\StringTok{""}\NormalTok{,}
+                         \StringTok{"group"}\NormalTok{, }\StringTok{""}\NormalTok{, }\StringTok{"lonelinessTime3"}\NormalTok{, }
+                         \StringTok{""}\NormalTok{, }\StringTok{""}\NormalTok{, }\StringTok{"lonelinessTime2"}\NormalTok{, }
+                         \StringTok{""}\NormalTok{, }\StringTok{""}\NormalTok{, }\StringTok{"lonelinessTime1"}\NormalTok{,}\AttributeTok{rows =} \DecValTok{6}\NormalTok{)}
+
+\NormalTok{plot }\OtherTok{\textless{}{-}} \FunctionTok{prepare\_graph}\NormalTok{(m2l\_fit, }\AttributeTok{layout =}\NormalTok{ m2l\_layout)}
+\FunctionTok{plot}\NormalTok{(plot)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-20-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{m2l\_labels }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Perceived Dissimilarity}\SpecialCharTok{\textbackslash{}n}\StringTok{to Kids}\SpecialCharTok{\textbackslash{}n}\StringTok{3.48***"}\NormalTok{, }
+                \StringTok{"Whole Brain}\SpecialCharTok{\textbackslash{}n}\StringTok{Neural Similarity}\SpecialCharTok{\textbackslash{}n}\StringTok{0.87***"}\NormalTok{,}
+                \StringTok{"Group}\SpecialCharTok{\textbackslash{}n}\StringTok{1.36***"}\NormalTok{, }\StringTok{"Loneliness}\SpecialCharTok{\textbackslash{}n}\StringTok{Assessment 3}\SpecialCharTok{\textbackslash{}n}\StringTok{4.79"}\NormalTok{,}
+                \StringTok{"Loneliness}\SpecialCharTok{\textbackslash{}n}\StringTok{Assessment 2}\SpecialCharTok{\textbackslash{}n}\StringTok{44.12***"}\NormalTok{,}
+                \StringTok{"Loneliness}\SpecialCharTok{\textbackslash{}n}\StringTok{Assessment 1}\SpecialCharTok{\textbackslash{}n}\StringTok{41.90***"}\NormalTok{)}
+
+\NormalTok{m2l\_labels }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Perceived Dissimilarity}\SpecialCharTok{\textbackslash{}n}\StringTok{to Kids}\SpecialCharTok{\textbackslash{}n}\StringTok{3.48***"}\NormalTok{, }\StringTok{"Group}\SpecialCharTok{\textbackslash{}n}\StringTok{1.36***"}\NormalTok{,}
+                \StringTok{"Loneliness}\SpecialCharTok{\textbackslash{}n}\StringTok{Assessment 1}\SpecialCharTok{\textbackslash{}n}\StringTok{41.90***"}\NormalTok{,}
+                \StringTok{"Loneliness}\SpecialCharTok{\textbackslash{}n}\StringTok{Assessment 2}\SpecialCharTok{\textbackslash{}n}\StringTok{44.12***"}\NormalTok{,}
+                \StringTok{"Loneliness}\SpecialCharTok{\textbackslash{}n}\StringTok{Assessment 3}\SpecialCharTok{\textbackslash{}n}\StringTok{4.79"}\NormalTok{,}
+                \StringTok{"Whole Brain}\SpecialCharTok{\textbackslash{}n}\StringTok{Neural Similarity}\SpecialCharTok{\textbackslash{}n}\StringTok{0.87***"}\NormalTok{)}
+
+\NormalTok{m21\_graph }\OtherTok{\textless{}{-}} \FunctionTok{prepare\_graph}\NormalTok{(m2l\_fit, }\AttributeTok{layout =}\NormalTok{ m2l\_layout) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{edit\_graph}\NormalTok{(\{}
+\NormalTok{    label }\OtherTok{=}\NormalTok{ m2l\_labels}
+\NormalTok{    colour }\OtherTok{=} \StringTok{"black"}
+\NormalTok{  \}, }\AttributeTok{element =} \StringTok{"nodes"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{plot}\NormalTok{()}
+
+\NormalTok{m2l\_plot }\OtherTok{\textless{}{-}} \FunctionTok{plot}\NormalTok{(m21\_graph) }\SpecialCharTok{+}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"text"}\NormalTok{, }
+             \AttributeTok{x =}\NormalTok{ .}\DecValTok{5}\NormalTok{, }
+             \AttributeTok{y =} \FloatTok{1.7}\NormalTok{, }
+             \AttributeTok{label =} \StringTok{"Indirect Effect of Perceived Dissimilarity to Kids: 2.66*"}\NormalTok{, }
+             \AttributeTok{size =} \DecValTok{4}\NormalTok{, }
+             \AttributeTok{hjust =} \DecValTok{0}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"text"}\NormalTok{, }
+             \AttributeTok{x =}\NormalTok{ .}\DecValTok{5}\NormalTok{, }
+             \AttributeTok{y =} \FloatTok{1.4}\NormalTok{, }
+             \AttributeTok{label =} \StringTok{"Indirect Effect of Whole Brain Neural Similarity: 0.20"}\NormalTok{, }
+             \AttributeTok{size =} \DecValTok{4}\NormalTok{, }
+             \AttributeTok{hjust =} \DecValTok{0}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"text"}\NormalTok{, }
+             \AttributeTok{x =}\NormalTok{ .}\DecValTok{5}\NormalTok{, }
+             \AttributeTok{y =} \FloatTok{1.1}\NormalTok{, }
+             \AttributeTok{label =} \FunctionTok{expression}\NormalTok{(}\StringTok{"Loneliness "} \SpecialCharTok{*} \FunctionTok{italic}\NormalTok{(R)}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{\textasciitilde{}} \StringTok{"= 0.632"}\NormalTok{), }
+             \AttributeTok{size =} \DecValTok{4}\NormalTok{, }
+             \AttributeTok{hjust =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-20-2.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{m2l\_plot}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-20-3.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggsave}\NormalTok{(}\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/output/figures/mediation.png"}\NormalTok{, }\AttributeTok{fsep =} \StringTok{""}\NormalTok{),}
+\NormalTok{       m2l\_plot, }\AttributeTok{height =} \DecValTok{12}\NormalTok{, }\AttributeTok{width =} \DecValTok{12}\NormalTok{, }\AttributeTok{dpi =} \DecValTok{300}\NormalTok{, }\AttributeTok{bg =} \StringTok{"white"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\paragraph{m2l with control variables}\label{m2l-with-control-variables}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{m2c }\OtherTok{\textless{}{-}} \StringTok{" }
+\StringTok{\# direct effect}
+\StringTok{lonelinessTime3 \textasciitilde{} overalliq + otherDiagnosis + sex + ageTime1 + lonelinessTime1 + }
+\StringTok{                  lonelinessTime2 + c*group}
+
+\StringTok{\# mediator}
+\StringTok{dissKidsAverage \textasciitilde{} a1*group}
+\StringTok{lonelinessTime3 \textasciitilde{} b1*dissKidsAverage}
+\StringTok{wholeBrainNeuralSimilarity \textasciitilde{} a2*group}
+\StringTok{lonelinessTime3 \textasciitilde{}b2*wholeBrainNeuralSimilarity}
+
+
+\StringTok{\# indirect effect (a*b)}
+\StringTok{ab1 := a1*b1}
+\StringTok{ab2 := a2*b2}
+
+
+\StringTok{\# total effect}
+\StringTok{total1 := c + (a1*b1)}
+\StringTok{total2 := c + (a2*b2)}
+\StringTok{"}
+
+\NormalTok{m2c\_fit }\OtherTok{\textless{}{-}} \FunctionTok{sem}\NormalTok{(}\AttributeTok{model =}\NormalTok{ m2c,}
+               \AttributeTok{data =}\NormalTok{ df\_wide\_lavaan,}
+               \AttributeTok{fixed.x =} \ConstantTok{FALSE}\NormalTok{,}
+               \AttributeTok{missing =} \StringTok{"fiml"}\NormalTok{,}
+               \AttributeTok{se =} \StringTok{"bootstrap"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: lavaan->lav_data_full():  
+##    some observed variances are (at least) a factor 1000 times larger than 
+##    others; use varTable(fit) to investigate
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(m2c\_fit)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## lavaan 0.7-2 ended normally after 171 iterations
+## 
+##   Estimator                                         ML
+##   Optimization method                           NLMINB
+##   Number of model parameters                        52
+## 
+##   Number of observations                           195
+##   Number of missing patterns                        15
+## 
+## Model Test User Model:
+##                                                       
+##   Test statistic                                51.016
+##   Degrees of freedom                                13
+##   P-value (Chi-square)                           0.000
+## 
+## Parameter Estimates:
+## 
+##   Standard errors                            Bootstrap
+##   Number of requested bootstrap draws             1000
+##   Number of successful bootstrap draws            1000
+## 
+## Regressions:
+##                                Estimate  Std.Err  z-value  P(>|z|)
+##   lonelinessTime3 ~                                               
+##     overalliq                    -0.059    0.075   -0.790    0.430
+##     othrDgnss                     1.545    2.580    0.599    0.549
+##     sex                           0.119    1.926    0.062    0.951
+##     ageTime1                     -0.409    0.869   -0.471    0.638
+##     lnlnssTm1                    -0.051    0.135   -0.377    0.706
+##     lnlnssTm2                     0.656    0.122    5.369    0.000
+##     group      (c)                1.361    2.843    0.479    0.632
+##   dissKidsAverage ~                                               
+##     group     (a1)                1.195    0.180    6.632    0.000
+##   lonelinessTime3 ~                                               
+##     dssKdsAvr (b1)                2.097    0.937    2.238    0.025
+##   wholeBrainNeuralSimilarity ~                                    
+##     group     (a2)               -0.064    0.030   -2.130    0.033
+##   lonelinessTime3 ~                                               
+##     whlBrnNrS (b2)               -2.709    5.924   -0.457    0.647
+## 
+## Covariances:
+##                      Estimate  Std.Err  z-value  P(>|z|)
+##   overalliq ~~                                          
+##     otherDiagnosis     -0.852    0.461   -1.847    0.065
+##     sex                -0.125    0.447   -0.280    0.779
+##     ageTime1           -0.413    1.050   -0.393    0.694
+##     lonelinessTim1     -2.244   11.686   -0.192    0.848
+##     lonelinessTim2      5.423   15.836    0.342    0.732
+##     group              -1.414    0.450   -3.144    0.002
+##   otherDiagnosis ~~                                     
+##     sex                 0.087    0.014    6.342    0.000
+##     ageTime1            0.046    0.037    1.248    0.212
+##     lonelinessTim1      1.728    0.490    3.525    0.000
+##     lonelinessTim2      1.313    0.599    2.191    0.028
+##     group               0.154    0.015   10.562    0.000
+##   sex ~~                                                
+##     ageTime1            0.045    0.040    1.108    0.268
+##     lonelinessTim1      0.570    0.442    1.292    0.196
+##     lonelinessTim2      0.356    0.554    0.643    0.520
+##     group               0.092    0.014    6.538    0.000
+##   ageTime1 ~~                                           
+##     lonelinessTim1      2.553    0.950    2.687    0.007
+##     lonelinessTim2      1.142    1.097    1.042    0.297
+##     group               0.040    0.037    1.095    0.274
+##   lonelinessTime1 ~~                                    
+##     lonelinessTim2    123.783   18.838    6.571    0.000
+##     group               2.592    0.516    5.028    0.000
+##   lonelinessTime2 ~~                                    
+##     group               2.031    0.626    3.245    0.001
+## 
+## Intercepts:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .lonelinessTim3   16.581   14.722    1.126    0.260
+##    .dissKidsAverag    3.471    0.248   14.000    0.000
+##    .whlBrnNrlSmlrt    0.867    0.042   20.634    0.000
+##     overalliq       112.713    0.922  122.273    0.000
+##     otherDiagnosis    0.338    0.035    9.773    0.000
+##     sex               1.636    0.033   48.868    0.000
+##     ageTime1         12.808    0.081  158.338    0.000
+##     lonelinessTim1   41.901    0.977   42.887    0.000
+##     lonelinessTim2   44.116    1.237   35.650    0.000
+##     group             1.364    0.034   39.790    0.000
+## 
+## Variances:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .lonelinessTim3   49.803    8.861    5.621    0.000
+##    .dissKidsAverag    1.249    0.156    7.987    0.000
+##    .whlBrnNrlSmlrt    0.029    0.003    8.350    0.000
+##     overalliq       171.877   14.688   11.702    0.000
+##     otherDiagnosis    0.224    0.011   19.985    0.000
+##     sex               0.232    0.009   25.268    0.000
+##     ageTime1          1.326    0.092   14.436    0.000
+##     lonelinessTim1  177.984   23.220    7.665    0.000
+##     lonelinessTim2  176.850   28.974    6.104    0.000
+##     group             0.232    0.010   24.244    0.000
+## 
+## Defined Parameters:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##     ab1               2.505    1.171    2.139    0.032
+##     ab2               0.172    0.425    0.406    0.685
+##     total1            3.866    2.612    1.480    0.139
+##     total2            1.534    2.781    0.552    0.581
+\end{verbatim}
+
+\subparagraph{Visualize effect of dissimlarity to kids on
+loneliness}\label{visualize-effect-of-dissimlarity-to-kids-on-loneliness}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lt1p }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df\_wide, }\FunctionTok{aes}\NormalTok{(dissKidsAverage, lonelinessTime1)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ group, }\AttributeTok{fill =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{stat\_smooth}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ group, }\AttributeTok{fill =}\NormalTok{ group), }\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{stat\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \CommentTok{\#scale\_y\_continuous(limits = c(10, 90), breaks = seq(10, 90, 10)) + }
+  \CommentTok{\#scale\_x\_continuous(limits = c({-}2, 5), breaks = seq({-}2, 5, 1)) +}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{"Perceived Dissimilarity to Kids"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Loneliness Assessment 1"}\NormalTok{,}
+       \AttributeTok{color =} \StringTok{"Group"}\NormalTok{,}
+       \AttributeTok{fill =} \StringTok{"Group"}\NormalTok{) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+## i Please use `linewidth` instead.
+## This warning is displayed once per session.
+## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+## generated.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lt2p }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df\_wide, }\FunctionTok{aes}\NormalTok{(dissKidsAverage, lonelinessTime2)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ group, }\AttributeTok{fill =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{stat\_smooth}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ group, }\AttributeTok{fill =}\NormalTok{ group), }\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{stat\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \CommentTok{\#scale\_y\_continuous(limits = c(10, 90), breaks = seq(10, 90, 10)) + }
+  \CommentTok{\#scale\_x\_continuous(limits = c({-}2, 5), breaks = seq({-}2, 5, 1)) +}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{"Perceived Dissimilarity to Kids"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Loneliness Assessment 2"}\NormalTok{,}
+       \AttributeTok{color =} \StringTok{"Group"}\NormalTok{,}
+       \AttributeTok{fill =} \StringTok{"Group"}\NormalTok{) }
+
+\NormalTok{lt3p }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df\_wide, }\FunctionTok{aes}\NormalTok{(dissKidsAverage, lonelinessTime3)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ group, }\AttributeTok{fill =}\NormalTok{ group)) }\SpecialCharTok{+}
+  \FunctionTok{stat\_smooth}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color =}\NormalTok{ group, }\AttributeTok{fill =}\NormalTok{ group), }\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{stat\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#FFC014"}\NormalTok{, }\StringTok{"\#7609BE"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Autistic"}\NormalTok{, }\StringTok{"Non{-}Autistic"}\NormalTok{)) }\SpecialCharTok{+}
+  \CommentTok{\#scale\_y\_continuous(limits = c(10, 90), breaks = seq(10, 90, 10)) + }
+  \CommentTok{\#scale\_x\_continuous(limits = c({-}2, 5), breaks = seq({-}2, 5, 1)) +}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{"Perceived Dissimilarity to Kids"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Loneliness Assessment 3"}\NormalTok{,}
+       \AttributeTok{color =} \StringTok{"Group"}\NormalTok{,}
+       \AttributeTok{fill =} \StringTok{"Group"}\NormalTok{) }
+
+\NormalTok{loneliness\_plot }\OtherTok{\textless{}{-}}\NormalTok{ (lt1p }\SpecialCharTok{|}\NormalTok{ lt2p }\SpecialCharTok{|}\NormalTok{ lt3p) }\SpecialCharTok{+}
+  \FunctionTok{plot\_layout}\NormalTok{(}\AttributeTok{guides =} \StringTok{"collect"}\NormalTok{) }\SpecialCharTok{\&}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{legend.position =} \StringTok{"top"}\NormalTok{,}
+        \AttributeTok{legend.justification =} \StringTok{"left"}\NormalTok{,}
+        \AttributeTok{legend.box.just =} \StringTok{"left"}\NormalTok{)}
+
+\NormalTok{loneliness\_plot}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 11 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 11 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 11 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 97 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 97 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 97 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 115 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 115 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 115 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{sconn_dissimilarity_analyses_11102026_files/sconn_dissimilarity_analyses_11102026_files/figure-latex/unnamed-chunk-22-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggsave}\NormalTok{(}\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/output/figures/loneliness\_plot.png"}\NormalTok{, }\AttributeTok{fsep =} \StringTok{""}\NormalTok{),}
+\NormalTok{       loneliness\_plot, }\AttributeTok{height =} \DecValTok{5}\NormalTok{, }\AttributeTok{width =} \DecValTok{12}\NormalTok{, }\AttributeTok{dpi =} \DecValTok{300}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 11 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 11 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 11 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 97 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 97 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 97 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 115 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 115 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 115 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\subsubsection{Does neural sim moderate group*scale effect on
+loneliness}\label{does-neural-sim-moderate-groupscale-effect-on-loneliness}
+
+No.~
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{m4 }\OtherTok{\textless{}{-}} \StringTok{"}
+\StringTok{lonelinessTime1 \textasciitilde{} group + dissKidsAverage + wholeBrainNeuralSimilarity + g.dk + g.ns + }
+\StringTok{                  dk.ns + g.dk.ns}
+\StringTok{                                       }
+\StringTok{"}
+
+\NormalTok{m4\_fit }\OtherTok{\textless{}{-}} \FunctionTok{sem}\NormalTok{(}\AttributeTok{model =}\NormalTok{ m4,}
+              \AttributeTok{data =}\NormalTok{ df\_wide\_lavaan,}
+              \AttributeTok{fixed.x =} \ConstantTok{FALSE}\NormalTok{,}
+              \AttributeTok{missing =} \StringTok{"fiml"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: lavaan->lav_data_full():  
+##    some observed variances are (at least) a factor 1000 times larger than 
+##    others; use varTable(fit) to investigate
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(m4\_fit)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## lavaan 0.7-2 ended normally after 169 iterations
+## 
+##   Estimator                                         ML
+##   Optimization method                           NLMINB
+##   Number of model parameters                        44
+## 
+##   Number of observations                           195
+##   Number of missing patterns                         6
+## 
+## Model Test User Model:
+##                                                       
+##   Test statistic                                 0.000
+##   Degrees of freedom                                 0
+## 
+## Parameter Estimates:
+## 
+##   Standard errors                             Standard
+##   Information                                 Observed
+##   Observed information based on                Hessian
+## 
+## Regressions:
+##                     Estimate  Std.Err  z-value  P(>|z|)
+##   lonelinessTime1 ~                                    
+##     group             11.636   13.051    0.892    0.373
+##     dissKidsAverag     5.114    2.366    2.162    0.031
+##     whlBrnNrlSmlrt    15.810   19.568    0.808    0.419
+##     g.dk              -0.332    1.566   -0.212    0.832
+##     g.ns              -4.844   14.741   -0.329    0.742
+##     dk.ns              7.699   15.437    0.499    0.618
+##     g.dk.ns           -2.051   10.647   -0.193    0.847
+## 
+## Covariances:
+##                                 Estimate  Std.Err  z-value  P(>|z|)
+##   group ~~                                                         
+##     dissKidsAverag                 0.272    0.048    5.680    0.000
+##     whlBrnNrlSmlrt                -0.016    0.007   -2.203    0.028
+##     g.dk                           1.628    0.175    9.294    0.000
+##     g.ns                           0.155    0.018    8.439    0.000
+##     dk.ns                          0.008    0.009    0.932    0.351
+##     g.dk.ns                        0.006    0.013    0.429    0.668
+##   dissKidsAverage ~~                                               
+##     whlBrnNrlSmlrt                -0.034    0.018   -1.863    0.063
+##     g.dk                           3.689    0.435    8.477    0.000
+##     g.ns                           0.178    0.041    4.388    0.000
+##     dk.ns                          0.043    0.023    1.861    0.063
+##     g.dk.ns                        0.031    0.034    0.906    0.365
+##   wholeBrainNeuralSimilarity ~~                                    
+##     g.dk                          -0.114    0.055   -2.055    0.040
+##     g.ns                           0.027    0.006    4.468    0.000
+##     dk.ns                         -0.001    0.003   -0.320    0.749
+##     g.dk.ns                        0.006    0.005    1.322    0.186
+##   g.dk ~~                                                          
+##     g.ns                           1.107    0.140    7.903    0.000
+##     dk.ns                          0.083    0.070    1.177    0.239
+##     g.dk.ns                        0.047    0.105    0.447    0.655
+##   g.ns ~~                                                          
+##     dk.ns                          0.012    0.007    1.642    0.101
+##     g.dk.ns                        0.024    0.011    2.182    0.029
+##   dk.ns ~~                                                         
+##     g.dk.ns                        0.067    0.008    8.356    0.000
+## 
+## Intercepts:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .lonelinessTim1   -4.582   19.398   -0.236    0.813
+##     group             1.364    0.034   39.588    0.000
+##     dissKidsAverag    5.097    0.091   55.946    0.000
+##     whlBrnNrlSmlrt    0.775    0.014   55.209    0.000
+##     g.dk              7.229    0.272   26.604    0.000
+##     g.ns              1.044    0.030   34.727    0.000
+##     dk.ns            -0.037    0.018   -2.037    0.042
+##     g.dk.ns          -0.041    0.027   -1.507    0.132
+## 
+## Variances:
+##                    Estimate  Std.Err  z-value  P(>|z|)
+##    .lonelinessTim1  119.299   12.436    9.593    0.000
+##     group             0.232    0.023    9.874    0.000
+##     dissKidsAverag    1.567    0.161    9.724    0.000
+##     whlBrnNrlSmlrt    0.030    0.003    8.596    0.000
+##     g.dk             14.277    1.455    9.811    0.000
+##     g.ns              0.159    0.018    8.998    0.000
+##     dk.ns             0.048    0.006    8.633    0.000
+##     g.dk.ns           0.107    0.012    8.586    0.000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{lavInspect}\NormalTok{(m4\_fit, }\StringTok{"r2"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## lonelinessTime1 
+##           0.332
+\end{verbatim}
+
+\section{export data for github}\label{export-data-for-github}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df\_wide\_github }\OtherTok{\textless{}{-}}\NormalTok{ df\_wide }\SpecialCharTok{|\textgreater{}} \FunctionTok{rownames\_to\_column}\NormalTok{(}\AttributeTok{var =} \StringTok{"id"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{record\_id)}
+
+\FunctionTok{write.csv}\NormalTok{(df\_wide\_github, }\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/output/for\_github/df\_wide.csv"}\NormalTok{, }
+                           \AttributeTok{fsep =} \StringTok{""}\NormalTok{), }\AttributeTok{row.names =} \ConstantTok{FALSE}\NormalTok{)}
+
+\NormalTok{df\_lavaan\_github }\OtherTok{\textless{}{-}}\NormalTok{ df\_wide\_lavaan }\SpecialCharTok{|\textgreater{}} \FunctionTok{rownames\_to\_column}\NormalTok{(}\AttributeTok{var =} \StringTok{"id"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{record\_id)}
+
+\FunctionTok{write.csv}\NormalTok{(df\_lavaan\_github, }\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/output/for\_github/df\_wide\_lavaan.csv"}\NormalTok{, }
+                           \AttributeTok{fsep =} \StringTok{""}\NormalTok{), }\AttributeTok{row.names =} \ConstantTok{FALSE}\NormalTok{)}
+
+\NormalTok{df\_long\_github }\OtherTok{\textless{}{-}}\NormalTok{ df\_wide\_github }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(id, group, overalliq, otherDiagnosis, sex, ageTime1, }
+\NormalTok{         dissKidsAverage, dissFriendAverage, wholeBrainNeuralSimilarity) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{pivot\_longer}\NormalTok{(}\DecValTok{7}\SpecialCharTok{:}\DecValTok{8}\NormalTok{, }\AttributeTok{names\_to =} \StringTok{"type"}\NormalTok{, }\AttributeTok{values\_to =} \StringTok{"dissimilarity"}\NormalTok{)}
+
+\FunctionTok{write.csv}\NormalTok{(df\_long\_github, }\FunctionTok{file.path}\NormalTok{(homepath, }\StringTok{"/output/for\_github/df\_long.csv"}\NormalTok{, }
+                           \AttributeTok{fsep =} \StringTok{""}\NormalTok{), }\AttributeTok{row.names =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+
+\end{document}
