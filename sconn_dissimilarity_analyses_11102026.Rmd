@@ -1,0 +1,898 @@
+---
+title: "Perceived Dissimilarity Analyses"
+author: "Alicia Vallorani"
+date: "2025-06-16"
+output:
+  html_document: default
+  word_document: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+#library(devtools)
+#install_github("dustinfife/flexplot")
+
+if (!("pacman" %in% installed.packages()[,])) {
+    install.packages("pacman")
+  }
+pacman::p_load(tidyverse, psych, Hmisc, ggpubr, patchwork, effectsize, lmerTest, 
+               sjPlot, lavaan, tidySEM, rsq, car, reghelper, interactions)
+
+homepath <- "/Users/aliciavallorani/Library/CloudStorage/Box-Box/F32/dissimilarity" 
+
+source("/Users/aliciavallorani/Library/CloudStorage/Box-Box/Standard Codes/visualization_tools/basic_theme.R")
+theme_set(basic_theme)
+```
+
+
+# Feelings of dissimilarity in autistic and non-autistic youth
+This script looks at how our dissimilarity scale relates to previous tools
+to assess dissimilarity (the pictures) and how these ways of assessing 
+dissimilarity relate to loneliness and whole brain neural similarity.
+
+
+## Data
+```{r}
+new <- read.csv("/Users/aliciavallorani/Library/CloudStorage/Box-Box/F32/dissimilarity/data/SCONScoringPacket-PDLonelinessT1T3_DATA_2026-08-19_1512.csv")
+
+# Data files
+ages <- new |>
+  rename(ageTime1 = age_t1_beh1, ageTime2 = age_t2, ageTime3 = age_t3) |>
+  filter(grepl("^SCN", record_id)) |>
+  filter(!record_id %in% c("SCN_243N", "SCN_319N")) |>
+  filter(redcap_event_name == "time_1_arm_1") |>
+  select(record_id, ageTime1, ageTime2, ageTime3)
+
+demo <- new |>
+  filter(grepl("^SCN", record_id)) |>
+  filter(!record_id %in% c("SCN_243N", "SCN_319N")) |>
+  filter(redcap_event_name == "time_1_arm_1") |>
+  rename(gender = child_gender_child_entered,
+         sex = child_sex_lab_entered, race = child_race_parent_entered,
+         ethnicity = child_eth_parent_entered, income = income_parent_entered)  |> 
+  select(record_id, group, gender, sex, race, ethnicity, overalliq, income) |>
+  left_join(ages)
+
+demo2 <- read.csv("/Users/aliciavallorani/Library/CloudStorage/Box-Box/F32/dissimilarity/data/sconn_demo_06162025.csv") |>
+  filter(grepl("^SCN", record_id)) |>
+  filter(!record_id %in% c("SCN_243N", "SCN_319N")) |>
+  mutate(otherDiagnosis = coalesce(present_adhd, present_anxiety, present_ocd,
+                                   present_depression),
+         otherDiagnosis = ifelse(otherDiagnosis == "Yes", 1, 0)) |>
+  select(record_id, otherDiagnosis)
+
+demo <- left_join(demo, demo2)
+
+diss <- read.csv(file.path(homepath, "/data/sconn_dissimilarity_data_06162025.csv", 
+                           fsep = "")) |>
+  select(-c(dissPicKids, dissPicFriend, dissPicGroup))
+
+loneliness <- new |>
+  filter(grepl("^SCN", record_id)) |>
+  filter(!record_id %in% c("SCN_243N", "SCN_319N")) |>
+  select(record_id, redcap_event_name, loneliness_total) |>
+  pivot_wider(names_from = redcap_event_name, values_from = loneliness_total) |>
+  rename(lonelinessTime1 = time_1_arm_1, 
+         lonelinessTime2 = time_2_arm_1, 
+         lonelinessTime3 = time_3_arm_1)
+
+parcels <- read.csv("/Users/aliciavallorani/Library/CloudStorage/Box-Box/F32/dissimilarity/data/sconn_parcels_neuralsimilarity_09032026.csv") |>
+  mutate(id = str_replace(id, "(?i)([a-z]+)([0-9]+)", "\\1_\\2"),
+         id = str_trim(id)) |>
+  rename(wholeBrainNeuralSimilarity = meanwbcorr) |>
+  select(id, wholeBrainNeuralSimilarity) |>
+  unique() |>
+  rename(record_id = id)
+
+# Wide data
+df_wide <- full_join(demo, diss) |>
+  filter(is.na(overalliq) | overalliq >= 80) |>
+  left_join(loneliness) |>
+  left_join(parcels) |>
+  mutate(otherDiagnosis = ifelse(record_id == "SCN_331", 1, otherDiagnosis))
+
+# Data for lavaan
+df_wide_lavaan <- df_wide |>
+  mutate(group = ifelse(group == "Non-ASD", 1, 2),
+         sex = ifelse(sex == "Female", 1, 2),
+         dissKidsAverage = dissKidsAverage/10,
+         dissKidsAverageC = scale(dissKidsAverage, center = TRUE, scale = FALSE),
+         dissFriendAverage = dissFriendAverage/10,
+         wholeBrainNeuralSimilarity = wholeBrainNeuralSimilarity*10,
+         wholeBrainNeuralSimilarityC = scale(wholeBrainNeuralSimilarity, 
+                                             center = TRUE, scale = FALSE),
+         
+         g.dk = group*dissKidsAverage,
+         g.df = group*dissFriendAverage,
+         g.ns = group*wholeBrainNeuralSimilarity,
+         dk.ns = dissKidsAverageC*wholeBrainNeuralSimilarityC,
+         g.dk.ns = group*dissKidsAverageC*wholeBrainNeuralSimilarityC)
+
+# Long data
+df_long <- df_wide |>
+  select(record_id, group, overalliq, otherDiagnosis, sex, ageTime1, 
+         dissKidsAverage, dissFriendAverage, wholeBrainNeuralSimilarity) |>
+  pivot_longer(7:8, names_to = "type", values_to = "dissimilarity")
+```
+
+
+## Demographics
+```{r}
+# Group
+df_wide |>
+  group_by(group) |>
+  summarise(n())
+
+# Race
+df_wide |>
+  group_by(group, race) |>
+  summarise(n())
+
+# Ethnicity
+df_wide |>
+  group_by(group, ethnicity) |>
+  summarise(n())
+
+# Sex Assigned
+df_wide |>
+  group_by(group, sex) |>
+  summarise(n())
+
+# Gender Identity
+df_wide |>
+  group_by(group, gender) |>
+  summarise(n())
+
+# Other Diagnosis
+df_wide |>
+  group_by(group, otherDiagnosis) |>
+  summarise(n())
+
+# Have fmri data
+df_wide |>
+  mutate(fmri = ifelse(is.na(wholeBrainNeuralSimilarity), 0, 1)) |>
+  group_by(group, fmri) |>
+  summarise(n())
+
+# IQ
+with(df_wide, t.test(overalliq~group))
+
+# Age Visit 1
+with(df_wide, t.test(ageTime1~group))
+
+# Age Visit 2
+with(df_wide, t.test(ageTime2~group))
+
+# Age Visit 3
+with(df_wide, t.test(ageTime3~group))
+
+# Framewise displacement
+## Currently not updated 10/5/2026
+fd <- read.csv(file.path(homepath, "/data/sconn_maxfd_11122026.csv", 
+                           fsep = "")) |>
+  filter(task == "NS") |>
+  unite(task, task, run_ID, sep = "") |>
+  select(subIDX, task, mean_FD) |>
+  distinct(subIDX, task, .keep_all = TRUE) |>
+  pivot_wider(names_from = task, values_from = mean_FD) |>
+  mutate(subIDX = str_remove(subIDX, "^sub-"),
+         subIDX = str_replace(subIDX, "SCN", "SCN_")) |>
+  rename(record_id = subIDX) |>
+  rowwise() |>
+  mutate(fd = mean(c(NS1, NS2, NS3), na.rm = TRUE)) |>
+  tibble() |>
+  full_join(df_wide) |>
+  select(group, wholeBrainNeuralSimilarity, fd) |>
+  filter(!is.na(wholeBrainNeuralSimilarity))
+
+with(fd, t.test(fd~group))
+
+# Time between assessments
+## Currently not updated 10/5/2026
+time <- read.csv(file.path(homepath, "/data/sconn_dates_12012026.csv", 
+                           fsep = "")) |>
+  filter(redcap_event_name %in% c("time_1_arm_1","time_2_arm_1","time_3_arm_1")) |>
+  select(record_id, redcap_event_name, visit_date) |>
+  pivot_wider(names_from = redcap_event_name, values_from = visit_date) |>
+  mutate(bw1w2 = as.numeric(difftime(as.Date(time_2_arm_1), 
+                                     as.Date(time_1_arm_1), units = "weeks")),
+         bw2w3 = as.numeric(difftime(as.Date(time_3_arm_1), 
+                                     as.Date(time_2_arm_1), 
+                                     units = "weeks")))
+time <- left_join(df_wide, time)
+
+## 1-2
+with(time, t.test(bw1w2~group))
+psych::describe(time |> filter(group == "Non-ASD") |> select(bw1w2))
+psych::describe(time |> filter(group == "ASD") |> select(bw1w2))
+
+## 2-3
+with(time, t.test(bw2w3~group))
+psych::describe(time |> filter(group == "Non-ASD") |> select(bw2w3))
+psych::describe(time |> filter(group == "ASD") |> select(bw2w3))
+
+## names listed in friend qst
+friend <- read.csv(file.path(homepath, "/data/sconn_names_07282025.csv", 
+                           fsep = ""))
+
+friend <- left_join(df_wide, friend) |>
+  select(record_id, group, dissFriendAverage, friend_name)
+
+friend |>
+  group_by(group, friend_name) |>
+  summarise(n())
+
+time2 <- time |> select(record_id, 20:24)
+```
+
+
+## Descriptives and correlations 
+```{r}
+# Describe
+## All
+psych::describe(df_wide |> select(overalliq, ageTime1, ageTime2, ageTime3, 
+                                  dissTotalAverage, dissKidsAverage, 
+                                  dissFriendAverage, wholeBrainNeuralSimilarity, 
+                                  lonelinessTime1, lonelinessTime2,
+                                  lonelinessTime3))
+## ASD
+psych::describe(df_wide |> 
+                  filter(group == "ASD") |>  
+                  select(overalliq, ageTime1, ageTime2, ageTime3, 
+                         dissTotalAverage, dissKidsAverage, 
+                         dissFriendAverage, wholeBrainNeuralSimilarity, 
+                         lonelinessTime1, lonelinessTime2,
+                         lonelinessTime3))
+
+## Non-ASD
+psych::describe(df_wide |> 
+                  filter(group == "Non-ASD") |>  
+                  select(overalliq, ageTime1, ageTime2, ageTime3, 
+                         dissTotalAverage, dissKidsAverage, 
+                         dissFriendAverage, wholeBrainNeuralSimilarity, 
+                         lonelinessTime1, lonelinessTime2,
+                         lonelinessTime3))
+
+# Correlate 
+rcorr(as.matrix(df_wide |> select(dissTotalAverage, 
+                                  dissKidsAverage, dissFriendAverage, 
+                                  wholeBrainNeuralSimilarity, lonelinessTime1, 
+                                  lonelinessTime2, lonelinessTime3), 
+                type = "pearson"))
+```
+### Group differences stats
+```{r}
+with(df_wide, t.test(dissTotalAverage~group))
+
+with(df_wide, t.test(dissKidsAverage~group))
+
+with(df_wide, t.test(dissFriendAverage~group))
+
+with(df_wide, t.test(wholeBrainNeuralSimilarity~group))
+cohens_d(wholeBrainNeuralSimilarity ~ group, data = df_wide)
+```
+
+
+### From previous work we know that loneliness is greater for autistic youth
+replicating here
+```{r}
+with(df_wide, t.test(lonelinessTime1~group))
+
+with(df_wide, t.test(lonelinessTime2~group))
+
+with(df_wide, t.test(lonelinessTime3~group))
+```
+
+
+### Visualize between group differences in metrics of interest
+```{r}
+dta <- ggplot(df_wide, aes(group, dissTotalAverage, fill = group, color = group)) +
+  geom_boxplot(outlier.shape = NA, 
+               alpha = .6) +
+  geom_jitter(width = .15) +
+  geom_signif(comparisons = list(c("ASD", "Non-ASD")),
+              map_signif_level = TRUE,
+              textsize = 6,
+              y_position = 85,
+              tip_length = 0.01,
+              color = "black") +
+  scale_fill_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                     labels = c("Autistic", "Non-Autistic")) +
+  scale_y_continuous(limits = c(0, 100)) + 
+  labs(x = "", y = "Perceived Dissimilarity Total", fill = "Group", color = "Group") +
+  theme(axis.text.x = element_blank(),     
+        axis.ticks.x = element_blank())
+
+dka <- ggplot(df_wide, aes(group, dissKidsAverage, fill = group, color = group)) +
+  geom_boxplot(outlier.shape = NA, 
+               alpha = .6) +
+  geom_jitter(width = .15) +
+  geom_signif(comparisons = list(c("ASD", "Non-ASD")),
+              map_signif_level = TRUE,
+              textsize = 6,
+              y_position = 85,
+              tip_length = 0.01,
+              color = "black") +
+  scale_fill_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                     labels = c("Autistic", "Non-Autistic")) +
+  scale_y_continuous(limits = c(0, 100)) + 
+  labs(x = "", y = "Perceived Dissimilarity to Kids", fill = "Group", color = "Group") +
+  theme(axis.text.x = element_blank(),     
+        axis.ticks.x = element_blank())
+
+dfa <- ggplot(df_wide, aes(group, dissFriendAverage, fill = group, color = group)) +
+  geom_boxplot(outlier.shape = NA, 
+               alpha = .6) +
+  geom_jitter(width = .15) +
+  geom_signif(comparisons = list(c("ASD", "Non-ASD")),
+              map_signif_level = TRUE,
+              textsize = 6,
+              y_position = 85,
+              tip_length = 0.01,
+              color = "black") +
+  scale_fill_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                     labels = c("Autistic", "Non-Autistic")) +
+  scale_y_continuous(limits = c(0, 100)) + 
+  labs(x = "", y = "Perceived Dissimilarity to Friend", fill = "Group", color = "Group") +
+  theme(axis.text.x = element_blank(),     
+        axis.ticks.x = element_blank())
+
+lt1 <- ggplot(df_wide, aes(group, lonelinessTime1, fill = group, color = group)) +
+  geom_boxplot(outlier.shape = NA, 
+               alpha = .6) +
+  geom_jitter(width = .15) +
+  geom_signif(comparisons = list(c("ASD", "Non-ASD")),
+              map_signif_level = TRUE,
+              textsize = 6,
+              y_position = 87,
+              tip_length = 0.01,
+              color = "black") +
+  scale_fill_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                     labels = c("Autistic", "Non-Autistic")) +
+  scale_y_continuous(limits = c(20, 100), breaks = seq(20, 100, 20)) +
+  labs(x = "", y = "Loneliness Assessment 1", fill = "Group", color = "Group") +
+  theme(axis.text.x = element_blank(),     
+        axis.ticks.x = element_blank())
+
+lt2 <- ggplot(df_wide, aes(group, lonelinessTime2, fill = group, color = group)) +
+  geom_boxplot(outlier.shape = NA, 
+               alpha = .6) +
+  geom_jitter(width = .15) +
+  geom_signif(comparisons = list(c("ASD", "Non-ASD")),
+              map_signif_level = TRUE,
+              textsize = 6,
+              y_position = 87,
+              tip_length = 0.01,
+              color = "black") +
+  scale_fill_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                     labels = c("Autistic", "Non-Autistic")) +
+  scale_y_continuous(limits = c(20, 100), breaks = seq(20, 100, 20)) +
+  labs(x = "", y = "Loneliness Assessment 2", fill = "Group", color = "Group") +
+  theme(axis.text.x = element_blank(),     
+        axis.ticks.x = element_blank())
+
+lt3 <- ggplot(df_wide, aes(group, lonelinessTime3, fill = group, color = group)) +
+  geom_boxplot(outlier.shape = NA, 
+               alpha = .6) +
+  geom_jitter(width = .15) +
+  geom_signif(comparisons = list(c("ASD", "Non-ASD")),
+              map_signif_level = TRUE,
+              textsize = 6,
+              y_position = 87,
+              tip_length = 0.01,
+              color = "black") +
+  scale_fill_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                     labels = c("Autistic", "Non-Autistic")) +
+  scale_y_continuous(limits = c(20, 100), breaks = seq(20, 100, 20)) +
+  labs(x = "", y = "Loneliness Assessment 3", fill = "Group", color = "Group") +
+  theme(axis.text.x = element_blank(),     
+        axis.ticks.x = element_blank())
+
+
+wns <- ggplot(df_wide, aes(group, wholeBrainNeuralSimilarity, 
+                    fill = group, color = group)) +
+  geom_boxplot(outlier.shape = NA, 
+               alpha = .6) +
+  geom_jitter(width = .15) +
+  geom_signif(xmin = 1.1,
+              xmax = 1.9,
+              y_position = 0.115,
+              annotations = "*", 
+              tip_length = 0.01,
+              textsize = 6,
+              color = "black") +
+  scale_fill_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                     labels = c("Autistic", "Non-Autistic")) +
+  scale_y_continuous(limits = c(0.02, 0.12), breaks = seq(0.02, 0.12, .02)) + 
+  labs(x = "", y = "Whole-Brain Neural Similarity", fill = "Group", color = "Group") +
+  theme(axis.text.x = element_blank(),     
+        axis.ticks.x = element_blank())
+
+group_differences <- ((lt1 | lt2 | lt3) /
+                      (dta | dka | dfa) /
+                      (wns | plot_spacer() | plot_spacer())) +
+  plot_layout(guides = "collect") &
+  theme(legend.position = "top",
+        legend.justification = "left",
+        legend.box.just = "left")
+
+group_differences
+
+ggsave(file.path(homepath, "/output/figures/boxplots.png", fsep = ""),
+       group_differences, height = 14, width = 15, dpi = 300)
+```
+
+
+## Is there a difference in dissimilarity ratings between groups?
+```{r}
+mlm_dis_group <- with(df_long, lmer(dissimilarity~type*group + (1|record_id)))
+summary(mlm_dis_group)
+
+tab_model(mlm_dis_group, digits = 3, show.se = TRUE, show.stat = TRUE, 
+          show.ci = FALSE)
+```
+
+
+### Simple Slopes
+```{r}
+mlm_dis_group_ss <- simple_slopes(mlm_dis_group) |>
+  mutate(across(where(is.numeric), ~ round(.x, 3)))
+
+mlm_dis_group_ss
+```
+
+### Plot
+```{r}
+type_group <- plot_model(mlm_dis_group, type = "int") +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_x_continuous(breaks = c(1, 2),
+                     labels = c("Friend", 
+                                "Kids")) +
+  labs(x = "", y = "Perceived Dissimilarity Score", color = "Group",
+       title = "Predicted Values of Perceived Dissimilarity") + 
+  coord_cartesian(xlim = c(0.7, 2.3))
+
+type_group
+
+ggsave(file.path(homepath, "/output/figures/type_group.png", fsep = ""),
+       type_group, height = 5, width = 7, dpi = 300)
+```
+
+
+### With covariates
+```{r}
+mlm_dis_group_c <- with(df_long, lmer(dissimilarity~overalliq + otherDiagnosis + 
+                                        sex + ageTime1 +type*group + 
+                                        (1|record_id)))
+summary(mlm_dis_group_c)
+
+tab_model(mlm_dis_group_c, digits = 3, show.se = TRUE, show.stat = TRUE, 
+          show.ci = FALSE)
+```
+
+
+## Does whole brain neural similarity moderate the group*type interaction
+Non-sig but we have some ASD kids to add no?
+```{r}
+mlm_dis_group_neuralsim <- with(df_long, 
+                                lmer(dissimilarity~type*group*wholeBrainNeuralSimilarity + 
+                                       (1|record_id)))
+summary(mlm_dis_group_neuralsim)
+
+plot_model(mlm_dis_group_neuralsim, type = "int")
+
+tab_model(mlm_dis_group_neuralsim, digits = 3, show.se = TRUE, show.stat = TRUE, 
+          show.ci = FALSE)
+```
+
+
+
+
+
+
+### Plot mlm
+```{r}
+type_group_ns <- plot_model(mlm_dis_group_neuralsim, type = "pred", 
+           terms = c("type", "group", "wholeBrainNeuralSimilarity")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Austistic", "Non-Autistic")) +
+  scale_x_continuous(breaks = c(1, 2),
+                     labels = c("Friend", 
+                                "Kids")) +
+  labs(x = "", y = "Perceived Dissimilarity Score", color = "Group",
+       title = "Predicted Values of Perceived Dissimilarity") + 
+  coord_cartesian(xlim = c(0.7, 2.3))
+
+
+type_group_ns$data$facet <- ifelse(type_group_ns$data$facet == "wholeBrainNeuralSimilarity = 0.06", 
+                          "Whole-Brain Neural Similarity = 0.06",
+                          ifelse(type_group_ns$data$facet == "wholeBrainNeuralSimilarity = 0.08",
+                                 "Whole-Brain Neural Similarity = 0.08",
+                                 ifelse(type_group_ns$data$facet == "wholeBrainNeuralSimilarity = 0.1",
+                                        "Whole-Brain Neural Similarity = 0.1", NA)))
+
+type_group_ns
+
+
+ggsave(file.path(homepath, "/output/figures/type_group_ns.png", fsep = ""),
+       type_group_ns, height = 5, width = 10, dpi = 300)
+```
+
+
+### Plot kids*group interaction
+```{r}
+lm <- with(df_wide, lm(wholeBrainNeuralSimilarity ~ group*dissKidsAverage))
+lm_ss <- simple_slopes(lm) |>
+  mutate(across(where(is.numeric), ~ round(.x, 3)))
+
+lm_ss
+
+group_kids <- df_wide |>
+  mutate(group = dplyr::recode(group, `1` = "Non-ASD", `2` = "ASD")) |>
+ggplot(aes(dissKidsAverage, wholeBrainNeuralSimilarity, 
+           color = group, fill = group)) +
+  geom_point() +
+  stat_smooth(method = "lm", se = TRUE) +
+  scale_fill_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  labs(x = "Perceived Dissimilarity to Kids Score",
+       y = "Whole-Brain Neural Similarity",
+       color = "Group",
+       fill = "Group") +
+  annotate("text",
+           x = 13,
+           y = .095,
+           label = "*",
+           color = "#7609BE",
+           size = 10)
+
+group_kids
+
+ggsave(file.path(homepath, "/output/figures/group_kids.png", fsep = ""),
+       group_kids, height = 5, width = 7, dpi = 300)
+```
+
+
+
+
+### With covariates
+```{r}
+mlm_dis_group_neuralsim_c <- with(df_long, lmer(dissimilarity~overalliq + 
+                                                otherDiagnosis + sex + ageTime1 + 
+                                          type*group*wholeBrainNeuralSimilarity + 
+                                        (1|record_id)))
+summary(mlm_dis_group_neuralsim_c)
+
+tab_model(mlm_dis_group_neuralsim_c, digits = 3, show.se = TRUE, show.stat = TRUE, 
+          show.ci = FALSE)
+```
+
+
+## group*type on neural sim
+```{r}
+m3 <- "
+wholeBrainNeuralSimilarity ~ group + dissKidsAverage + dissFriendAverage + g.dk + 
+                             g.df           
+"
+
+m3_fit <- sem(model = m3,
+              data = df_wide_lavaan,
+              fixed.x = FALSE,
+              missing = "fiml")
+
+summary(m3_fit)
+lavInspect(m3_fit, "r2")
+
+
+lm <- with(df_wide, lm(wholeBrainNeuralSimilarity ~ group*dissKidsAverage +
+                         group*dissFriendAverage))
+
+lm_ss <- simple_slopes(lm) |>
+  mutate(across(where(is.numeric), ~ round(.x, 3)))
+
+lm_ss
+```
+
+
+
+## Moderation
+We can see that when accounting for feelings of dissimilarity, the effect of 
+group disappears
+```{r}
+m1 <- "
+lonelinessTime1 ~ group + dissKidsAverage + dissFriendAverage + g.dk + g.df          
+"
+
+m1_fit <- sem(model = m1,
+              data = df_wide_lavaan,
+              fixed.x = FALSE,
+              missing = "fiml")
+
+summary(m1_fit)
+lavInspect(m1_fit, "r2")
+```
+
+
+### Visualize m1
+```{r}
+ggplot(df_wide, aes(dissKidsAverage, lonelinessTime1, color = group, 
+                           fill = group)) +
+  geom_point() +
+  stat_smooth(method = "lm", se = TRUE)
+```
+
+
+### m1 with covariates
+covariates do not change main results
+```{r}
+m1c <- "
+lonelinessTime1 ~ overalliq + otherDiagnosis + sex + ageTime1 + group + 
+                  dissKidsAverage + dissFriendAverage + g.dk + g.df           
+"
+
+m1c_fit <- sem(model = m1c,
+               data = df_wide_lavaan,
+               fixed.x = FALSE,
+               missing = "fiml")
+
+summary(m1c_fit)
+lavInspect(m1c_fit, "r2")
+```
+
+
+## Does disimilarity mediate group~loneliness relation?
+### Mediate longitudinal
+```{r}
+m2l <- " 
+# direct effect
+lonelinessTime3 ~ lonelinessTime1 + lonelinessTime2 + c*group
+
+# mediator
+dissKidsAverage ~ a1*group
+lonelinessTime3 ~ b1*dissKidsAverage
+wholeBrainNeuralSimilarity ~ a2*group
+lonelinessTime3 ~b2*wholeBrainNeuralSimilarity
+
+
+# indirect effect (a*b)
+ab1 := a1*b1
+ab2 := a2*b2
+
+
+# total effect
+total1 := c + (a1*b1)
+total2 := c + (a2*b2)
+"
+
+m2l_fit <- sem(model = m2l,
+               data = df_wide_lavaan,
+               fixed.x = FALSE,
+               missing = "fiml",
+               se = "bootstrap")
+
+summary(m2l_fit)
+lavInspect(m2l_fit, "r2")
+```
+
+
+
+#### Visualize mediation by scale
+```{r}
+get_layout(m2l_fit)
+m2l_layout <- get_layout("", "dissKidsAverage", "",
+                         "", "", "",
+                         "", "wholeBrainNeuralSimilarity", "",
+                         "group", "", "lonelinessTime3", 
+                         "", "", "lonelinessTime2", 
+                         "", "", "lonelinessTime1",rows = 6)
+
+plot <- prepare_graph(m2l_fit, layout = m2l_layout)
+plot(plot)
+
+m2l_labels <- c("Perceived Dissimilarity\nto Kids\n3.48***", 
+                "Whole Brain\nNeural Similarity\n0.87***",
+                "Group\n1.36***", "Loneliness\nAssessment 3\n4.79",
+                "Loneliness\nAssessment 2\n44.12***",
+                "Loneliness\nAssessment 1\n41.90***")
+
+m2l_labels <- c("Perceived Dissimilarity\nto Kids\n3.48***", "Group\n1.36***",
+                "Loneliness\nAssessment 1\n41.90***",
+                "Loneliness\nAssessment 2\n44.12***",
+                "Loneliness\nAssessment 3\n4.79",
+                "Whole Brain\nNeural Similarity\n0.87***")
+
+m21_graph <- prepare_graph(m2l_fit, layout = m2l_layout) |>
+  edit_graph({
+    label = m2l_labels
+    colour = "black"
+  }, element = "nodes") %>%
+  plot()
+
+m2l_plot <- plot(m21_graph) +
+  annotate("text", 
+             x = .5, 
+             y = 1.7, 
+             label = "Indirect Effect of Perceived Dissimilarity to Kids: 2.66*", 
+             size = 4, 
+             hjust = 0) + 
+  annotate("text", 
+             x = .5, 
+             y = 1.4, 
+             label = "Indirect Effect of Whole Brain Neural Similarity: 0.20", 
+             size = 4, 
+             hjust = 0) +
+  annotate("text", 
+             x = .5, 
+             y = 1.1, 
+             label = expression("Loneliness " * italic(R)^2 ~ "= 0.632"), 
+             size = 4, 
+             hjust = 0)
+m2l_plot
+
+ggsave(file.path(homepath, "/output/figures/mediation.png", fsep = ""),
+       m2l_plot, height = 12, width = 12, dpi = 300, bg = "white")
+```
+
+
+#### m2l with control variables
+```{r}
+m2c <- " 
+# direct effect
+lonelinessTime3 ~ overalliq + otherDiagnosis + sex + ageTime1 + lonelinessTime1 + 
+                  lonelinessTime2 + c*group
+
+# mediator
+dissKidsAverage ~ a1*group
+lonelinessTime3 ~ b1*dissKidsAverage
+wholeBrainNeuralSimilarity ~ a2*group
+lonelinessTime3 ~b2*wholeBrainNeuralSimilarity
+
+
+# indirect effect (a*b)
+ab1 := a1*b1
+ab2 := a2*b2
+
+
+# total effect
+total1 := c + (a1*b1)
+total2 := c + (a2*b2)
+"
+
+m2c_fit <- sem(model = m2c,
+               data = df_wide_lavaan,
+               fixed.x = FALSE,
+               missing = "fiml",
+               se = "bootstrap")
+
+summary(m2c_fit)
+```
+
+
+##### Visualize effect of dissimlarity to kids on loneliness
+```{r}
+lt1p <- ggplot(df_wide, aes(dissKidsAverage, lonelinessTime1)) +
+  geom_point(aes(color = group, fill = group)) +
+  stat_smooth(aes(color = group, fill = group), method = "lm", se = TRUE, alpha = 0.2) +
+  stat_smooth(method = "lm", se = TRUE, color = "black", linetype = "dashed", size = 1.1) +
+  scale_fill_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  #scale_y_continuous(limits = c(10, 90), breaks = seq(10, 90, 10)) + 
+  #scale_x_continuous(limits = c(-2, 5), breaks = seq(-2, 5, 1)) +
+  labs(x = "Perceived Dissimilarity to Kids",
+       y = "Loneliness Assessment 1",
+       color = "Group",
+       fill = "Group") 
+
+lt2p <- ggplot(df_wide, aes(dissKidsAverage, lonelinessTime2)) +
+  geom_point(aes(color = group, fill = group)) +
+  stat_smooth(aes(color = group, fill = group), method = "lm", se = TRUE, alpha = 0.2) +
+  stat_smooth(method = "lm", se = TRUE, color = "black", linetype = "dashed", size = 1.1) +
+  scale_fill_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  #scale_y_continuous(limits = c(10, 90), breaks = seq(10, 90, 10)) + 
+  #scale_x_continuous(limits = c(-2, 5), breaks = seq(-2, 5, 1)) +
+  labs(x = "Perceived Dissimilarity to Kids",
+       y = "Loneliness Assessment 2",
+       color = "Group",
+       fill = "Group") 
+
+lt3p <- ggplot(df_wide, aes(dissKidsAverage, lonelinessTime3)) +
+  geom_point(aes(color = group, fill = group)) +
+  stat_smooth(aes(color = group, fill = group), method = "lm", se = TRUE, alpha = 0.2) +
+  stat_smooth(method = "lm", se = TRUE, color = "black", linetype = "dashed", size = 1.1) +
+  scale_fill_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  scale_color_manual(values = c("#FFC014", "#7609BE"),
+                    labels = c("Autistic", "Non-Autistic")) +
+  #scale_y_continuous(limits = c(10, 90), breaks = seq(10, 90, 10)) + 
+  #scale_x_continuous(limits = c(-2, 5), breaks = seq(-2, 5, 1)) +
+  labs(x = "Perceived Dissimilarity to Kids",
+       y = "Loneliness Assessment 3",
+       color = "Group",
+       fill = "Group") 
+
+loneliness_plot <- (lt1p | lt2p | lt3p) +
+  plot_layout(guides = "collect") &
+  theme(legend.position = "top",
+        legend.justification = "left",
+        legend.box.just = "left")
+
+loneliness_plot
+
+ggsave(file.path(homepath, "/output/figures/loneliness_plot.png", fsep = ""),
+       loneliness_plot, height = 5, width = 12, dpi = 300)
+```
+
+
+
+
+
+
+
+### Does neural sim moderate group*scale effect on loneliness
+No. 
+```{r}
+m4 <- "
+lonelinessTime1 ~ group + dissKidsAverage + wholeBrainNeuralSimilarity + g.dk + g.ns + 
+                  dk.ns + g.dk.ns
+                                       
+"
+
+m4_fit <- sem(model = m4,
+              data = df_wide_lavaan,
+              fixed.x = FALSE,
+              missing = "fiml")
+
+summary(m4_fit)
+lavInspect(m4_fit, "r2")
+```
+
+
+
+
+# export data for github
+```{r}
+df_wide_github <- df_wide |> rownames_to_column(var = "id") |>
+  select(-record_id)
+
+write.csv(df_wide_github, file.path(homepath, "/output/for_github/df_wide.csv", 
+                           fsep = ""), row.names = FALSE)
+
+df_lavaan_github <- df_wide_lavaan |> rownames_to_column(var = "id") |>
+  select(-record_id)
+
+write.csv(df_lavaan_github, file.path(homepath, "/output/for_github/df_wide_lavaan.csv", 
+                           fsep = ""), row.names = FALSE)
+
+df_long_github <- df_wide_github |>
+  select(id, group, overalliq, otherDiagnosis, sex, ageTime1, 
+         dissKidsAverage, dissFriendAverage, wholeBrainNeuralSimilarity) |>
+  pivot_longer(7:8, names_to = "type", values_to = "dissimilarity")
+
+write.csv(df_long_github, file.path(homepath, "/output/for_github/df_long.csv", 
+                           fsep = ""), row.names = FALSE)
+```
+
